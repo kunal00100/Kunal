@@ -1,0 +1,2673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chico Booster — Monochrome Obsidian Boost Studio</title>
+  <meta name="description" content="Instant automated Discord Server Boost fulfillment, crypto autobuy checkout, cross-device invoices, and instant key redemption." />
+  <meta property="og:title" content="Chico Booster — Monochrome Obsidian Boost Studio" />
+  <meta property="og:description" content="Instant automated Discord Server Boost fulfillment, crypto autobuy checkout, cross-device invoices, and instant key redemption." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020203;
+      --obsidian: #060608;
+      --surface: rgba(12, 12, 15, 0.90);
+      --surface-deep: rgba(6, 6, 8, 0.96);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-mist: rgba(255, 255, 255, 0.36);
+      --mist: #ffffff;
+      --mist-soft: #f4f4f5;
+      --mist-deep: #a1a1aa;
+      --chrome: #e4e4e7;
+      --graphite: #52525b;
+      --text: #fafafa;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ambient Pure Black & White Chrome Silk Layers */
+    #ambientCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambientCanvas { z-index: 0; }
+    #confettiCanvas { z-index: 60; }
+    .mist-veil {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 68% 44% at 18% 8%, rgba(255, 255, 255, 0.075), transparent 70%),
+        radial-gradient(ellipse 56% 42% at 86% 18%, rgba(228, 228, 231, 0.05), transparent 70%),
+        radial-gradient(ellipse 52% 48% at 50% 96%, rgba(161, 161, 170, 0.045), transparent 75%);
+    }
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 84% 72% at 50% 14%, #000 32%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 14%, #000 32%, transparent 100%);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 104px;
+    }
+    @media (min-width: 768px) {
+      .shell { padding: 20px 22px 64px; }
+    }
+
+    @keyframes mistSweep {
+      0%, 14% { transform: translateX(-115%); }
+      58%, 100% { transform: translateX(115%); }
+    }
+    @keyframes panelEnter {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+    }
+    @keyframes orbitCw {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCcw {
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+    @keyframes mistPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 28px -10px rgba(255, 255, 255, 0.34); }
+      50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.54), 0 0 42px -6px rgba(255, 255, 255, 0.28); }
+    }
+    @keyframes coreBreathe {
+      0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 26px -4px rgba(255,255,255,0.35); transform: scale(1); }
+      50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 0 38px 0 rgba(255,255,255,0.52); transform: scale(1.03); }
+    }
+    @keyframes scanBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .panel-enter { animation: panelEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .float-slow { animation: floatSlow 5.4s ease-in-out infinite; }
+    .beam-sheen { position: relative; overflow: hidden; }
+    .beam-sheen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.085) 48%, rgba(255, 255, 255, 0.16) 51%, rgba(255, 255, 255, 0.05) 55%, transparent 78%);
+      transform: translateX(-115%);
+      animation: mistSweep 6.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      background:
+        radial-gradient(420px circle at var(--mx, 50%) var(--my, -20%), rgba(255, 255, 255, 0.085), transparent 64%),
+        linear-gradient(155deg, rgba(16, 16, 20, 0.95), rgba(5, 5, 7, 0.985));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+        0 28px 64px -26px rgba(0, 0, 0, 0.96);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      right: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      pointer-events: none;
+    }
+    .card-mist { border-color: rgba(255, 255, 255, 0.40); }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 32px 68px -22px rgba(255, 255, 255, 0.15);
+    }
+    .sub-tile {
+      border-radius: 15px;
+      background: linear-gradient(160deg, rgba(10, 10, 13, 0.96), rgba(4, 4, 6, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .sub-tile:hover { border-color: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+    .glow-box { animation: mistPulse 3.4s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .beam-sheen::before, .panel-enter, .glow-box, .float-slow, .vault-sweep, .vault-gyro-cw, .vault-gyro-ccw, .vault-core-prism, .hero-h1 { animation: none !important; }
+    }
+
+    /* 3-Zone Top Header & Utility Strip */
+    .topbar {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 8, 10, 0.90);
+      backdrop-filter: blur(22px);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 46px -22px rgba(0, 0, 0, 0.92);
+    }
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 0;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(140deg, #1a1a1f, #070709);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px -6px rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .live-dot { width: 7px; height: 7px; border-radius: 9999px; display: inline-block; flex-shrink: 0; }
+    .live-dot.pulse { background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.85); animation: pulseDot 2s ease-in-out infinite; }
+    .live-dot.idle { background: #71717a; }
+
+    .nav-group {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: rgba(5, 5, 7, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    @media (min-width: 820px) {
+      .nav-group { display: flex; }
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .nav-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+    .nav-tab.active {
+      background: #ffffff;
+      color: #050507;
+      border-color: #ffffff;
+      box-shadow: 0 6px 18px -6px rgba(255, 255, 255, 0.45);
+    }
+
+    .utility-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 20px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(16px);
+    }
+    .track-wrap {
+      display: flex;
+      align-items: center;
+      flex: 1 1 240px;
+      background: rgba(4, 4, 6, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 4px 4px 4px 11px;
+      gap: 6px;
+      transition: border-color 0.16s ease;
+    }
+    .track-wrap:focus-within { border-color: #ffffff; }
+    .track-input {
+      width: 100%;
+      min-width: 110px;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: #fff;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    /* Fixed Bottom Mobile Navigation Dock (Strictly 3 Public Tabs - Zero Admin Exposure) */
+    .mobile-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(6, 6, 8, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.85);
+    }
+    @media (min-width: 820px) {
+      .mobile-dock { display: none; }
+    }
+    .dock-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 46px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .dock-tab.active {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+    }
+    .dock-tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24%;
+      right: 24%;
+      height: 2px;
+      border-radius: 9999px;
+      background: #ffffff;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.2s ease, opacity 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-mist {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f4f5 55%, #d4d4d8 100%);
+      color: #050507;
+      box-shadow: 0 12px 30px -8px rgba(255, 255, 255, 0.36);
+    }
+    .btn-mist:hover:not(:disabled) { transform: translateY(-1px); background: #ffffff; box-shadow: 0 14px 34px -6px rgba(255, 255, 255, 0.52); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px -8px rgba(255, 255, 255, 0.16);
+    }
+    .btn-emerald:hover:not(:disabled) { transform: translateY(-1px); background: rgba(255, 255, 255, 0.14); border-color: #ffffff; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.20);
+      color: #f4f4f5;
+    }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: 10px; }
+
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      background: rgba(5, 5, 7, 0.96);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    @media (min-width: 768px) {
+      .input, .select, .textarea { font-size: 13px; padding: 10px 13px; }
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Responsive Bento Grids */
+    .grid-12 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 960px) {
+      .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+      .col-7 { grid-column: span 7; }
+      .col-5 { grid-column: span 5; }
+    }
+    @media (min-width: 680px) {
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .hero-h1 {
+      font-size: clamp(1.85rem, 4.3vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.06;
+      background: linear-gradient(120deg, #ffffff 0%, #f4f4f5 38%, #a1a1aa 68%, #ffffff 100%);
+      background-size: 200% auto;
+      animation: shimmerText 7.5s ease infinite;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* UHQ Monochrome Kinetic Vault Reactor (Upgraded Live Vault Status Core) */
+    .vault-reactor {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.08), rgba(6, 6, 8, 0.96) 72%);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+    }
+    .vault-reactor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.06) 50%, transparent 75%);
+      transform: translateX(-115%);
+      animation: mistSweep 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .vault-dial {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vault-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, rgba(255,255,255,0.9) 0deg, rgba(255,255,255,0.22) 55deg, transparent 130deg, transparent 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+      animation: orbitCw 4.2s linear infinite;
+    }
+    .vault-gyro-cw {
+      position: absolute;
+      inset: 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top-color: rgba(255, 255, 255, 0.92);
+      border-bottom-color: rgba(255, 255, 255, 0.45);
+      animation: orbitCw 8s linear infinite;
+    }
+    .vault-gyro-ccw {
+      position: absolute;
+      inset: 15px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(255, 255, 255, 0.34);
+      animation: orbitCcw 11s linear infinite;
+    }
+    .vault-ticks {
+      position: absolute;
+      inset: 2px;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .vault-core-prism {
+      position: relative;
+      z-index: 2;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #27272a 0%, #09090b 65%, #18181b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: coreBreathe 3.2s ease-in-out infinite;
+    }
+    .vault-core-prism img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.18);
+    }
+    .vault-pulse-line {
+      height: 4px;
+      width: 100%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .vault-pulse-bar {
+      height: 100%;
+      width: 34%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, #ffffff, transparent);
+      animation: scanBar 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .choice-card {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(6, 6, 8, 0.86);
+      border-radius: 15px;
+      padding: 14px;
+      text-align: left;
+      color: #d4d4d8;
+      cursor: pointer;
+      min-height: 48px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .choice-card:hover { border-color: rgba(255, 255, 255, 0.42); color: #fff; }
+    .choice-card.active {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26);
+    }
+
+    .chip {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 5, 7, 0.92);
+      color: var(--muted);
+      border-radius: 10px;
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.44); }
+    .chip.active {
+      border-color: #ffffff;
+      background: #ffffff;
+      color: #050507;
+    }
+
+    .coin-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(145deg, #1c1c21, #09090b);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.10);
+      color: #f4f4f5;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .status-tag.ok { border-color: #ffffff; background: #ffffff; color: #050507; }
+    .status-tag.warn { border-color: rgba(212, 212, 216, 0.55); background: rgba(212, 212, 216, 0.14); color: #f4f4f5; }
+    .status-tag.err { border-color: rgba(244, 63, 94, 0.55); background: rgba(244, 63, 94, 0.14); color: #fecdd3; }
+    .status-tag.info { border-color: rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      border-radius: 9999px;
+      background: rgba(24, 24, 28, 0.94);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #71717a, #e4e4e7, #ffffff);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .alert-err { border: 1px solid rgba(244, 63, 94, 0.48); background: rgba(45, 8, 16, 0.78); color: #fecdd3; border-radius: 13px; padding: 11px 14px; font-size: 12px; }
+    .alert-warn { border: 1px solid rgba(255, 255, 255, 0.36); background: rgba(24, 24, 28, 0.86); color: #f4f4f5; border-radius: 13px; padding: 12px 14px; font-size: 12px; line-height: 1.5; }
+    .alert-ok { border: 1px solid rgba(255, 255, 255, 0.48); background: rgba(255, 255, 255, 0.09); color: #ffffff; border-radius: 13px; padding: 12px 14px; font-size: 12px; line-height: 1.5; }
+
+    .qr-frame { background: #ffffff; padding: 12px; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75); display: inline-flex; }
+    .spin { animation: spin 0.9s linear infinite; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(2, 2, 3, 0.84);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .toast-stack {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 28px));
+    }
+    @media (min-width: 820px) {
+      .toast-stack { bottom: 18px; right: 18px; }
+    }
+    .toast-item {
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(8, 8, 10, 0.96);
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ffffff;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.82);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; min-width: 540px; }
+    th { color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--border); }
+    td { padding: 11px 10px 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .hidden { display: none !important; }
+    .stack-5 { display: flex; flex-direction: column; gap: 16px; }
+    .card-pad { padding: 20px; }
+    @media (min-width: 768px) {
+      .card-pad { padding: 26px; }
+      .stack-5 { gap: 18px; }
+    }
+
+    /* Strict Admin-Only Portal Isolation when logged in with Admin Email + OTP */
+    body.admin-only-mode .topbar,
+    body.admin-only-mode .utility-strip,
+    body.admin-only-mode #view-home,
+    body.admin-only-mode #view-autobuy,
+    body.admin-only-mode #view-redeem,
+    body.admin-only-mode #view-orders,
+    body.admin-only-mode .mobile-dock {
+      display: none !important;
+    }
+    body.admin-only-mode .shell {
+      padding-top: 26px;
+      padding-bottom: 48px;
+    }
+    .admin-portal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(155deg, rgba(16, 16, 20, 0.96), rgba(6, 6, 8, 0.98));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 44px -20px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="mist-veil" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- 3-Zone Top Header -->
+    <header class="topbar">
+      <button type="button" class="brand-btn" id="btnHomeBrand">
+        <div class="brand-icon" id="topBrandIcon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+        </div>
+        <div style="min-width:0;">
+          <div id="topServerName" class="font-display" style="font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chico Booster</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;">
+            <span id="connDot" class="live-dot idle"></span>
+            <span id="connLabel">Set Bot API URL</span>
+          </div>
+        </div>
+      </button>
+
+      <nav class="nav-group" aria-label="Primary Navigation">
+        <button type="button" class="nav-tab active" data-tab="home">Overview</button>
+        <button type="button" class="nav-tab" data-tab="autobuy">Autobuy</button>
+        <button type="button" class="nav-tab" data-tab="redeem">Redeem Key</button>
+        <button type="button" id="btnNavOrders" class="nav-tab hidden" data-tab="orders">My Orders</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <button type="button" id="btnAuthAction" class="btn btn-mist btn-sm">Login</button>
+        <button type="button" id="btnOpenApiModal" class="btn btn-ghost btn-sm">API URL</button>
+        <a id="btnDiscordTop" href="https://discord.gg/beastcart" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Discord ↗</a>
+      </div>
+    </header>
+
+    <!-- Account & Status Strip -->
+    <div class="utility-strip">
+      <div id="accountStatusBar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span id="accountStatusText" style="font-size:12px;color:#d4d4d8;">Sign in with your email OTP to view your orders &amp; boost keys</span>
+        <button type="button" id="btnStripOrders" class="btn btn-ghost btn-sm hidden">My Orders</button>
+        <button type="button" id="btnStripAdmin" class="btn btn-mist btn-sm hidden">Open Admin Panel</button>
+        <button type="button" id="btnStripLogout" class="btn btn-ghost btn-sm hidden">Sign Out</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);">
+        <span class="mono" style="color:#ffffff;">Obsidian Monochrome Edition</span>
+        <span>·</span>
+        <span>Instant On-Chain Vault</span>
+      </div>
+    </div>
+
+    <!-- VIEW: OVERVIEW -->
+    <section id="view-home" class="stack-5 panel-enter">
+      <div class="grid-12">
+        <div class="col-7 card card-mist beam-sheen card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#ffffff;margin-bottom:10px;">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
+              Automated Discord Boost Vault
+            </div>
+            <h1 id="heroHeadline" class="hero-h1">Instant Server Boosts, Delivered On-Chain.</h1>
+            <p style="margin-top:13px;max-width:560px;font-size:14px;color:#d4d4d8;line-height:1.68;">
+              Atomic unreserved stock locks, strict 1:1 proxy per token allocation, captcha-resilient humanization, persistent Discord Gateway online presence, and instant cross-device crypto invoices.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" id="btnHeroBuy" class="btn btn-mist">Buy Boosts Now</button>
+            <button type="button" id="btnHeroRedeem" class="btn btn-emerald">Redeem License Key</button>
+            <button type="button" id="btnHeroTrack" class="btn btn-ghost">My Orders &amp; Login</button>
+          </div>
+        </div>
+
+        <div class="col-5 card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <!-- Upgraded UHQ Kinetic Vault Reactor -->
+          <div class="vault-reactor">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#ffffff;">Live Vault Status</div>
+              <div id="liveRefreshTag" class="mono" style="font-size:12px;color:#d4d4d8;margin-top:4px;font-weight:600;">Atomic Stock Lock</div>
+              <div style="font-size:11px;color:#9ca3af;margin-top:3px;">1:1 Proxy · Gateway Active</div>
+              <div class="vault-pulse-line"><div class="vault-pulse-bar"></div></div>
+            </div>
+            <div class="vault-dial" aria-hidden="true">
+              <svg class="vault-ticks" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="1.5 6.18" />
+                <line x1="50" y1="2" x2="50" y2="8" stroke="#ffffff" stroke-width="1.6" />
+                <line x1="50" y1="92" x2="50" y2="98" stroke="#ffffff" stroke-width="1.6" />
+                <line x1="2" y1="50" x2="8" y2="50" stroke="#ffffff" stroke-width="1.6" />
+                <line x1="92" y1="50" x2="98" y2="50" stroke="#ffffff" stroke-width="1.6" />
+              </svg>
+              <div class="vault-sweep"></div>
+              <div class="vault-gyro-cw"></div>
+              <div class="vault-gyro-ccw"></div>
+              <div class="vault-core-prism" id="heroOrbCore">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 9 12 22 3 9 12 2" /><line x1="3" y1="9" x2="21" y2="9" /><polyline points="12 2 15.5 9 12 22 8.5 9 12 2" /></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub-tile">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">1-Month Ready</div>
+              <div id="stat1m" class="mono" style="font-size:24px;font-weight:800;color:#ffffff;margin-top:4px;">0x</div>
+              <div id="rate1m" style="font-size:12px;color:var(--muted);margin-top:2px;">$0.45 / 2x boosts</div>
+            </div>
+            <div class="sub-tile">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">3-Month Ready</div>
+              <div id="stat3m" class="mono" style="font-size:24px;font-weight:800;color:#e4e4e7;margin-top:4px;">0x</div>
+              <div id="rate3m" style="font-size:12px;color:var(--muted);margin-top:2px;">$0.70 / 2x boosts</div>
+            </div>
+            <div class="sub-tile">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">Guild Status</div>
+              <div id="statGuildVal" class="mono" style="font-size:24px;font-weight:800;color:#fff;margin-top:4px;">Live</div>
+              <div id="statGuildSub" style="font-size:12px;color:var(--muted);margin-top:2px;">Instant DM receipts</div>
+            </div>
+            <div class="sub-tile">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">Proxy Allocation</div>
+              <div class="mono" style="font-size:24px;font-weight:800;color:#d4d4d8;margin-top:4px;">1 : 1</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Unique IP per token</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accepted Settlement Networks Strip -->
+      <div class="card" style="padding:15px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="font-size:12px;font-weight:700;color:#ffffff;">Supported Settlement Networks</div>
+        <div id="homeNetworksRow" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-hover card-pad">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;margin-bottom:8px;">01 · Isolated Token Engine</div>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Atomic Locks &amp; Profile Sync</h3>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+            Acquires unreserved stock atomically, applies server nicknames, banners, avatars &amp; bios cleanly, and dispatches every boost slot with zero collision.
+          </p>
+        </div>
+        <div class="card card-hover card-pad">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;margin-bottom:8px;">02 · 1:1 Proxy &amp; Auto-Online</div>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Humanized Gateway Presence</h3>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+            Leases one dedicated proxy per token, skips captcha walls cleanly during profile humanization, and persists online Discord Gateway status across restarts.
+          </p>
+        </div>
+        <div class="card card-hover card-pad">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;margin-bottom:8px;">03 · Automated Fulfillment</div>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">SMTP, Brevo &amp; DM Dispatch</h3>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+            Confirmed deposits mint your boost key immediately, email receipts automatically, and send instant Discord DM confirmation after key redemption.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: AUTOBUY -->
+    <section id="view-autobuy" class="hidden panel-enter">
+      <!-- Checkout Form -->
+      <div id="abCheckoutGrid" class="grid-12">
+        <form id="autobuyForm" class="col-7 card card-mist card-pad" style="display:flex;flex-direction:column;gap:18px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Step 1 · Configure Package</div>
+            <h2 style="font-size:22px;font-weight:800;margin-top:4px;">Automated Crypto Checkout</h2>
+          </div>
+
+          <div id="abErr" class="alert-err hidden"></div>
+
+          <div>
+            <label class="label">Plan Duration</label>
+            <div class="grid-2" id="abDurationGrid">
+              <button type="button" class="choice-card active" data-months="1">
+                <div style="font-weight:800;font-size:14px;">1 Month Boosts</div>
+                <div id="abRate1m" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px;">0x unreserved · $0.45 / 2x</div>
+              </button>
+              <button type="button" class="choice-card" data-months="3">
+                <div style="font-weight:800;font-size:14px;">3 Months Boosts</div>
+                <div id="abRate3m" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px;">0x unreserved · $0.70 / 2x</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">Boost Quantity (Even 2 – 200)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" id="abQuickQty">
+              <button type="button" class="chip" data-qty="2">2x</button>
+              <button type="button" class="chip" data-qty="6">6x</button>
+              <button type="button" class="chip active" data-qty="14">14x (Lv.3)</button>
+              <button type="button" class="chip" data-qty="28">28x</button>
+              <button type="button" class="chip" data-qty="50">50x</button>
+            </div>
+            <input id="abBoostsInput" class="input mono" type="number" min="2" max="200" step="2" value="14" />
+          </div>
+
+          <div>
+            <label class="label">Payment Network</label>
+            <div id="abCoinGrid" class="grid-2"></div>
+          </div>
+
+          <div>
+            <label class="label">Delivery Email (Invoice &amp; License Key) *</label>
+            <input id="abEmailInput" class="input" type="email" required placeholder="you@domain.com" />
+          </div>
+
+          <div>
+            <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:12px 14px;">
+              <input id="abTosCheck" type="checkbox" checked style="margin-top:3px;width:16px;height:16px;accent-color:#ffffff;flex-shrink:0;" />
+              <span style="font-size:12px;color:#d4d4d8;line-height:1.5;">
+                I accept the <button type="button" id="btnToggleTos" style="background:none;border:0;color:#ffffff;font-weight:700;text-decoration:underline;cursor:pointer;">Terms of Service</button> &amp; confirm deposits are sent strictly on the selected network.
+              </span>
+            </label>
+            <div id="abTosBody" class="sub-tile hidden" style="margin-top:8px;font-size:12px;color:var(--muted);white-space:pre-line;line-height:1.55;"></div>
+          </div>
+
+          <button id="abSubmitBtn" type="submit" class="btn btn-mist" style="width:100%;">Generate Crypto Invoice ($3.15 USD)</button>
+        </form>
+
+        <div class="col-5 card card-pad" style="height:fit-content;display:flex;flex-direction:column;gap:18px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Live Summary</div>
+            <h3 style="font-size:20px;font-weight:800;margin-top:4px;">Order Overview</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Package</span><span id="abSumPkg" class="mono" style="font-weight:700;">14x · 1 Month</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Unreserved Stock</span><span id="abSumStock" class="mono">0x boosts</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Payment Network</span><span id="abSumNet" class="mono">Litecoin Mainnet</span></div>
+            <div style="height:1px;background:var(--border);margin:4px 0;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <span style="color:var(--muted);">Total USD</span>
+              <span id="abSumTotal" class="mono" style="font-size:30px;font-weight:800;color:#ffffff;">$3.15</span>
+            </div>
+          </div>
+
+          <div class="sub-tile">
+            <div class="label" style="margin-bottom:8px;">Open Existing Invoice</div>
+            <form id="abTrackForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="abTrackInput" class="input mono" type="text" placeholder="AB-5B3372E8" style="text-transform:uppercase;flex:1;min-width:140px;" />
+              <button type="submit" class="btn btn-ghost btn-sm">Open</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Invoice View (#invoice/<ORDER_ID>) -->
+      <div id="abInvoiceGrid" class="hidden stack-5">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <button type="button" id="btnBackStore" class="btn btn-ghost btn-sm">← Back to Store</button>
+          <button type="button" id="btnCopyMobileUrl" class="btn btn-ghost btn-sm">Copy Mobile Invoice Link</button>
+        </div>
+
+        <div class="grid-12">
+          <div class="col-7 card card-mist beam-sheen card-pad" style="display:flex;flex-direction:column;gap:18px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div id="invCoinBadge"></div>
+                <div>
+                  <div class="label" style="margin-bottom:2px;">Invoice Reference</div>
+                  <div id="invOrderId" class="mono" style="font-size:21px;font-weight:800;color:#fff;">AB-5B3372E8</div>
+                </div>
+              </div>
+              <span id="invStatusTag" class="status-tag">AWAITING TX</span>
+            </div>
+
+            <div id="invErr" class="alert-err hidden"></div>
+
+            <div class="grid-2">
+              <div class="sub-tile">
+                <div class="label">Exact Amount To Send</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span id="invAmt" class="mono" style="font-size:18px;font-weight:800;color:#ffffff;">0.000000 LTC</span>
+                  <button type="button" id="btnCopyAmt" class="btn btn-ghost btn-sm">Copy</button>
+                </div>
+                <div id="invUsdSub" style="font-size:12px;color:var(--muted);margin-top:4px;">$0.00 USD</div>
+              </div>
+
+              <div class="sub-tile">
+                <div class="label">Invoice Countdown</div>
+                <div id="invTimer" class="mono" style="font-size:21px;font-weight:800;color:#fff;">45:00</div>
+                <div id="invConfsSub" style="font-size:12px;color:var(--muted);margin-top:4px;">Confirmations: 0 / 1</div>
+              </div>
+            </div>
+
+            <div>
+              <label id="invNetLabel" class="label">Unique Deposit Address</label>
+              <button type="button" id="btnCopyAddr" class="glow-box" style="width:100%;border:1px solid rgba(255,255,255,0.38);background:#050507;border-radius:14px;padding:13px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;">
+                <span id="invAddr" class="mono" style="font-size:12.5px;font-weight:700;color:#f4f4f5;word-break:break-all;flex:1 1 200px;"></span>
+                <span id="btnCopyAddrLbl" class="btn btn-mist btn-sm">Copy Address</span>
+              </button>
+            </div>
+
+            <div id="invDetectedBox" class="alert-ok hidden">
+              <div style="font-weight:800;">On-Chain Payment Detected</div>
+              <div id="invDetectedDesc" style="margin-top:3px;"></div>
+            </div>
+
+            <div id="invWarningBox" class="alert-warn hidden">
+              <div id="invWarningTitle" style="font-weight:800;"></div>
+              <div id="invWarningDesc" style="margin-top:3px;"></div>
+            </div>
+
+            <div id="invDeliveredBox" class="hidden glow-box" style="border:1px solid #ffffff;background:rgba(24,24,28,0.92);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Order Completed · Boost Key Delivered</div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#040406;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);">
+                <code id="invDeliveredKey" class="mono" style="font-size:15px;font-weight:800;color:#fff;word-break:break-all;"></code>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button type="button" id="btnCompCopy" class="btn btn-ghost btn-sm">Copy Key</button>
+                  <button type="button" id="btnCompRedeem" class="btn btn-mist btn-sm">Redeem Now →</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:4px;">
+              <button type="button" id="btnRescan" class="btn btn-emerald btn-sm">Rescan / Pay More (15m)</button>
+              <a id="invExplorerLink" class="btn btn-ghost btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">View Blockchain TX ↗</a>
+            </div>
+          </div>
+
+          <div class="col-5 card card-pad" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;height:fit-content;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Scan With Crypto Wallet</div>
+            <div class="qr-frame">
+              <img id="invQrImg" width="164" height="164" alt="Deposit Wallet QR" referrerpolicy="no-referrer" style="display:block;border-radius:8px;" />
+            </div>
+            <div style="width:100%;display:flex;flex-direction:column;gap:8px;font-size:12px;">
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Package</span><span id="invSidePkg" class="mono"></span></div>
+              <div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--muted);">Email Receipt</span><span id="invSideEmail" class="mono" style="overflow:hidden;text-overflow:ellipsis;"></span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Received</span><span id="invSideRec" class="mono"></span></div>
+              <div class="progress-track" style="margin-top:6px;"><div id="invProgressFill" class="progress-fill" style="width:12%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: REDEEM -->
+    <section id="view-redeem" class="hidden panel-enter">
+      <div class="grid-12">
+        <form id="redeemForm" class="col-7 card card-mist card-pad" style="display:flex;flex-direction:column;gap:15px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Key Redemption &amp; Humanization</div>
+            <h2 style="font-size:22px;font-weight:800;margin-top:4px;">Redeem Your Boost Key</h2>
+          </div>
+
+          <div id="redeemErr" class="alert-err hidden"></div>
+
+          <div class="grid-2">
+            <div>
+              <label class="label">License Key *</label>
+              <input id="rKey" class="input mono" type="text" required placeholder="1m-ab12-cd34-ef56" />
+            </div>
+            <div>
+              <label class="label">Discord Invite Link *</label>
+              <input id="rInvite" class="input" type="text" required placeholder="https://discord.gg/..." />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="label">Discord Username * (DM Receipt)</label>
+              <input id="rDiscordUser" class="input" type="text" required placeholder="@username or User ID" />
+            </div>
+            <div>
+              <label class="label">Email Receipt</label>
+              <input id="rEmail" class="input" type="email" placeholder="you@domain.com" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="label">Custom Nickname (Optional)</label>
+              <input id="rNick" class="input" type="text" placeholder="Server Booster" />
+            </div>
+            <div>
+              <label class="label">Custom Bio (Optional)</label>
+              <input id="rBio" class="input" type="text" placeholder="Boosting 24/7..." />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="label">Avatar URL (Optional)</label>
+              <input id="rAvatar" class="input" type="url" placeholder="https://..." />
+            </div>
+            <div>
+              <label class="label">Banner URL (Optional)</label>
+              <input id="rBanner" class="input" type="url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <button id="rSubmitBtn" type="submit" class="btn btn-mist" style="width:100%;">Deploy Boosts Now</button>
+        </form>
+
+        <div class="col-5 card card-pad" style="height:fit-content;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Fulfillment Tracker</div>
+          <h3 style="font-size:20px;font-weight:800;">Live Job Status</h3>
+
+          <div id="rIdleHint" style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+            Once submitted, your URL tracks at <span class="mono" style="color:#f4f4f5;">#success/JOB_ID</span> — applying boosts with 1:1 proxies, humanizing accounts (skipping captcha walls), sending your DM receipt, and bringing accounts online.
+          </div>
+
+          <div id="rActiveBox" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span id="rJobId" class="mono" style="font-weight:800;font-size:14px;"></span>
+              <span id="rJobTag" class="status-tag">RUNNING</span>
+            </div>
+            <div class="progress-track"><div id="rProgressFill" class="progress-fill" style="width:45%;"></div></div>
+            <div class="grid-2">
+              <div class="sub-tile">
+                <div class="label" style="margin-bottom:2px;">Boosts Applied</div>
+                <div id="rBoostsVal" class="mono" style="font-size:24px;font-weight:800;color:#ffffff;">0x</div>
+              </div>
+              <div class="sub-tile">
+                <div class="label" style="margin-bottom:2px;">Target Server</div>
+                <div id="rGuildVal" style="font-size:12px;font-weight:700;color:#fff;margin-top:6px;word-break:break-word;"></div>
+              </div>
+            </div>
+            <div id="rStatusDesc" style="font-size:12px;color:#d4d4d8;line-height:1.55;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CUSTOMER MY ORDERS (Email OTP Login) -->
+    <section id="view-orders" class="hidden stack-5 panel-enter">
+      <div class="card card-mist card-pad" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#ffffff;">Verified Customer Account</div>
+          <h2 id="ordersHeaderEmail" style="font-size:22px;font-weight:800;margin-top:4px;">My Orders &amp; Boost Keys</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">All crypto boost orders, license keys, and redemption jobs linked to your verified email.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btnRefreshOrders" class="btn btn-ghost btn-sm">Refresh</button>
+          <button type="button" id="btnOrdersBuyMore" class="btn btn-mist btn-sm">Buy Boosts</button>
+          <button type="button" id="btnOrdersSignOut" class="btn btn-ghost btn-sm" style="border-color:rgba(244,63,94,0.45);color:#fecdd3;">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="ordersErr" class="alert-err hidden"></div>
+
+      <div class="grid-4">
+        <div class="card" style="padding:16px;">
+          <div class="label">Total Orders</div>
+          <div id="ordStatTotal" class="mono" style="font-size:24px;font-weight:800;color:#ffffff;">0</div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div class="label">Delivered Keys</div>
+          <div id="ordStatKeys" class="mono" style="font-size:24px;font-weight:800;color:#e4e4e7;">0</div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div class="label">Boosts Purchased</div>
+          <div id="ordStatBoosts" class="mono" style="font-size:24px;font-weight:800;color:#ffffff;">0x</div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div class="label">Key Redemptions</div>
+          <div id="ordStatRedeems" class="mono" style="font-size:24px;font-weight:800;color:#d4d4d8;">0</div>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:16px;font-weight:800;">Crypto Purchases &amp; License Keys</h3>
+          <span style="font-size:11px;color:var(--muted);">Copy keys or deploy directly to your server</span>
+        </div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+          <table>
+            <thead><tr><th>Order</th><th>Package</th><th>Payment</th><th>License Key</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
+            <tbody id="userOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:16px;font-weight:800;">Key Redemption History</h3>
+          <span style="font-size:11px;color:var(--muted);">Tracks automated web boost deployments</span>
+        </div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+          <table>
+            <thead><tr><th>Job ID</th><th>License Key</th><th>Target Server</th><th>Boosts</th><th>Status</th></tr></thead>
+            <tbody id="userRedeemsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ADMIN-ONLY CONSOLE (Unlocks when logged in with /admin panel Verified Email + OTP) -->
+    <section id="view-admin" class="hidden panel-enter">
+      <div class="admin-portal-bar">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="brand-icon" style="width:34px;height:34px;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          </div>
+          <div style="min-width:0;">
+            <div style="font-size:13px;font-weight:800;color:#ffffff;letter-spacing:0.04em;">ADMIN VAULT PORTAL</div>
+            <div id="admPortalStatus" class="mono" style="font-size:11px;color:#a1a1aa;">Email OTP Verified · Isolated Admin View</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnAdminApiModal" class="btn btn-ghost btn-sm">Bot API URL</button>
+          <button type="button" id="btnExitAdminPortal" class="btn btn-ghost btn-sm">Public Site</button>
+        </div>
+      </div>
+
+      <div id="adminDash" class="stack-5">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div id="admSessionLbl" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Authenticated Admin Session</div>
+            <h2 style="font-size:22px;font-weight:800;margin-top:2px;">Operations &amp; Async Restock</h2>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="btnAdminRefresh" class="btn btn-ghost btn-sm">Refresh</button>
+            <button type="button" id="btnAdminLogout" class="btn btn-ghost btn-sm" style="border-color:rgba(244,63,94,0.45);color:#fecdd3;">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="adminMsg" class="alert-ok hidden"></div>
+        <div id="adminDashErr" class="alert-err hidden"></div>
+
+        <div class="grid-4">
+          <div class="card" style="padding:16px;">
+            <div class="label">1m Stock (Unreserved)</div>
+            <div id="adm1m" class="mono" style="font-size:24px;font-weight:800;color:#ffffff;">0x</div>
+          </div>
+          <div class="card" style="padding:16px;">
+            <div class="label">3m Stock (Unreserved)</div>
+            <div id="adm3m" class="mono" style="font-size:24px;font-weight:800;color:#e4e4e7;">0x</div>
+          </div>
+          <div class="card" style="padding:16px;">
+            <div class="label">Active Keys</div>
+            <div id="admKeys" class="mono" style="font-size:24px;font-weight:800;color:#d4d4d8;">0</div>
+          </div>
+          <div class="card" style="padding:16px;">
+            <div class="label">Live Proxies (1:1)</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div id="admProxies" class="mono" style="font-size:24px;font-weight:800;color:#ffffff;">0</div>
+              <button type="button" id="btnProxyScan" class="btn btn-ghost btn-sm">Scan</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Non-Blocking Async Restocker</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <select id="restockMonth" class="select" style="width:auto;min-width:140px;">
+                <option value="1">1 Month Stock</option>
+                <option value="3">3 Months Stock</option>
+              </select>
+              <button type="button" id="btnRestock" class="btn btn-mist" style="flex:1;min-width:170px;">Validate &amp; Add Tokens</button>
+            </div>
+            <textarea id="restockTokens" class="textarea mono" rows="4" placeholder="Paste tokens (one per line) — polls /api/admin/restock/status/<job_id> with zero timeout..."></textarea>
+            <div id="restockProgWrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
+              <div class="progress-track"><div id="restockProgFill" class="progress-fill" style="width:12%;"></div></div>
+              <div id="restockProgText" class="mono" style="font-size:11px;color:#ffffff;"></div>
+            </div>
+          </div>
+
+          <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Mint License Keys</div>
+            <div class="grid-3">
+              <div>
+                <label class="label">Duration</label>
+                <select id="kGenMonth" class="select"><option value="1">1 Month</option><option value="3">3 Months</option></select>
+              </div>
+              <div>
+                <label class="label">Boosts</label>
+                <input id="kGenAmount" class="input mono" type="number" min="2" step="2" value="14" />
+              </div>
+              <div>
+                <label class="label">Quantity</label>
+                <input id="kGenQty" class="input mono" type="number" min="1" max="50" value="1" />
+              </div>
+            </div>
+            <button type="button" id="btnCreateKeys" class="btn btn-mist" style="width:100%;">Generate Keys &amp; Log to Discord</button>
+            <div id="genKeysList" class="sub-tile hidden" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="font-size:16px;font-weight:800;">Recent Autobuy Orders &amp; Payouts</h3>
+            <span style="font-size:11px;color:var(--muted);">Private keys stay secured on bot server</span>
+          </div>
+          <form id="payoutForm" class="sub-tile hidden" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <span id="payoutOrdLabel" class="mono" style="font-weight:800;"></span>
+            <input id="payoutAddrInput" class="input mono" type="text" required placeholder="Destination wallet address..." style="flex:1;min-width:200px;" />
+            <button type="submit" class="btn btn-mist btn-sm">Send Payout</button>
+            <button type="button" id="btnCancelPayout" class="btn btn-ghost btn-sm">Cancel</button>
+          </form>
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+            <table>
+              <thead><tr><th>Order</th><th>Plan</th><th>Coin &amp; Paid</th><th>Key / Status</th><th style="text-align:right;">Payout</th></tr></thead>
+              <tbody id="admOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <form id="smtpForm" class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <h3 style="font-size:16px;font-weight:800;">Email / SMTP &amp; API Delivery</h3>
+            <span id="smtpStatusTag" class="mono" style="font-size:11px;color:var(--muted);">Not configured yet</span>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="label">SMTP Host</label>
+              <input id="smtpHost" class="input mono" type="text" value="smtp.gmail.com" />
+            </div>
+            <div>
+              <label class="label">Port (587 or 465)</label>
+              <input id="smtpPort" class="input mono" type="number" value="587" />
+            </div>
+            <div>
+              <label class="label">HTTPS API Fallback</label>
+              <select id="smtpProvider" class="select">
+                <option value="">Direct SMTP (Gmail / Custom)</option>
+                <option value="brevo">Brevo HTTPS API (Port 443)</option>
+                <option value="resend">Resend HTTPS API (Port 443)</option>
+                <option value="apps_script">Gmail Apps Script (HTTPS 443)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="label">Sender Email</label>
+              <input id="smtpUser" class="input" type="email" placeholder="you@gmail.com" />
+            </div>
+            <div>
+              <label id="smtpSecretLbl" class="label">Gmail App Password (16 chars)</label>
+              <input id="smtpSecret" class="input" type="password" placeholder="Paste App Password or API Key" />
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <button id="btnSaveSmtp" type="submit" class="btn btn-mist btn-sm">Save Email Settings</button>
+            <input id="smtpTestEmail" class="input" type="email" placeholder="Test recipient email..." style="flex:1;min-width:190px;" />
+            <button id="btnTestSmtp" type="button" class="btn btn-ghost btn-sm">Send Test Email</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock (Public Tabs Only) -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button type="button" class="dock-tab active" data-tab="home">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="dock-tab" data-tab="autobuy">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+      <span>Autobuy</span>
+    </button>
+    <button type="button" class="dock-tab" data-tab="redeem">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" /></svg>
+      <span>Redeem</span>
+    </button>
+    <button type="button" id="dockOrdersTab" class="dock-tab hidden" data-tab="orders">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+      <span>Orders</span>
+    </button>
+  </nav>
+
+  <!-- Email OTP Login Modal -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="card card-mist card-pad" style="width:100%;max-width:430px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Email OTP Login</span>
+        <button type="button" id="btnCloseLoginModal" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <h3 id="loginModalTitle" style="font-size:20px;font-weight:800;">Sign In with Email</h3>
+      <p id="loginModalDesc" style="font-size:12.5px;color:var(--muted);line-height:1.55;">
+        Enter the email used on your orders. We will send a 6-digit verification code to unlock your order history &amp; keys.
+      </p>
+      <div id="loginModalErr" class="alert-err hidden"></div>
+      <div id="loginModalOk" class="alert-ok hidden"></div>
+
+      <form id="loginEmailForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="label">Email Address</label>
+          <input id="loginEmailInput" class="input" type="email" required placeholder="you@domain.com" />
+        </div>
+        <button id="btnSendOtp" type="submit" class="btn btn-mist" style="width:100%;">Send Verification Code</button>
+      </form>
+
+      <form id="loginOtpForm" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="label">6-Digit Code Sent To <span id="otpSentToLbl" class="mono" style="color:#ffffff;"></span></label>
+          <input id="loginOtpInput" class="input mono" type="text" inputmode="numeric" maxlength="6" required placeholder="123456" style="font-size:20px;letter-spacing:0.28em;text-align:center;" />
+        </div>
+        <button id="btnVerifyOtp" type="submit" class="btn btn-mist" style="width:100%;">Verify Code &amp; Sign In</button>
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <button type="button" id="btnChangeLoginEmail" class="btn btn-ghost btn-sm">Change Email</button>
+          <button type="button" id="btnResendOtp" class="btn btn-ghost btn-sm">Resend Code</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backend API Connection Modal -->
+  <div id="apiModal" class="modal-backdrop hidden">
+    <div class="card card-mist card-pad" style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff;">Backend Connection</div>
+      <h3 style="font-size:18px;font-weight:800;">Connect Live Bot API</h3>
+      <p style="font-size:12px;color:var(--muted);line-height:1.55;">
+        Enter your running <span class="mono" style="color:#f4f4f5;">main.py</span> HTTPS URL (apps.bot-hosting.cloud or Cloudflare Tunnel). Cross-device <span class="mono" style="color:#f4f4f5;">?api=...</span> links connect automatically.
+      </p>
+      <input id="apiUrlInput" class="input mono" type="url" placeholder="https://your-app.apps.bot-hosting.cloud" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="btnCancelApiModal" class="btn btn-ghost btn-sm">Cancel</button>
+        <button type="button" id="btnSaveApiUrl" class="btn btn-mist btn-sm">Save &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script>
+    const BAKED_API_URL = "";
+    const DEFAULT_COINS = [
+      { key: "sol", label: "Solana", symbol: "SOL", network: "Solana Mainnet" },
+      { key: "ltc", label: "Litecoin", symbol: "LTC", network: "Litecoin Mainnet" },
+      { key: "usdt_bep20", label: "USDT (BEP-20)", symbol: "USDT", network: "BNB Smart Chain" },
+      { key: "usdt_polygon", label: "USDT (Polygon)", symbol: "USDT", network: "Polygon PoS" }
+    ];
+    const EXPLORERS = {
+      sol: (h) => "https://solscan.io/tx/" + encodeURIComponent(h),
+      ltc: (h) => "https://blockchair.com/litecoin/transaction/" + encodeURIComponent(h),
+      usdt_bep20: (h) => "https://bscscan.com/tx/" + encodeURIComponent(h),
+      usdt_polygon: (h) => "https://polygonscan.com/tx/" + encodeURIComponent(h)
+    };
+
+    (function bootstrapQueryApi() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const q = (sp.get("api") || "").trim().replace(/\/+$/, "");
+        if (/^https?:\/\//i.test(q)) localStorage.setItem("chico_bot_api_url", q);
+      } catch {}
+    })();
+
+    let apiUrl = (localStorage.getItem("chico_bot_api_url") || BAKED_API_URL || "").trim().replace(/\/+$/, "");
+    let activeTab = "home";
+    let apiConnected = false;
+    let initialVisitSent = false;
+    let serverInfo = null;
+    let abMonths = 1;
+    let abBoosts = 14;
+    let abCoin = "ltc";
+    let activeInvoice = null;
+    let lastCelebratedKey = "";
+    let abPollTimer = null;
+    let abTickTimer = null;
+    let redeemPollTimer = null;
+    let payoutOrderId = null;
+
+    // Unified Email OTP Auth state (role = "customer" -> My Orders, role = "admin" -> Admin Panel ONLY)
+    let authToken = (localStorage.getItem("chico_auth_token") || "").trim();
+    let authEmail = (localStorage.getItem("chico_auth_email") || "").trim();
+    let authRole = (localStorage.getItem("chico_auth_role") || "").trim();
+    let pendingOtpEmail = "";
+
+    function validUrl(u) { return /^https?:\/\//i.test(u || ""); }
+    function show(el, flag) { if (el) el.classList.toggle("hidden", !flag); }
+
+    function sendVisitLog(pageName, orderIdOverride) {
+      if (!apiConnected || !validUrl(apiUrl)) return;
+      try {
+        fetch(apiUrl + "/api/site/visit", {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            page: pageName === "admin" ? "home" : (pageName || activeTab || "home"),
+            path: (window.location.hash || "#home").startsWith("#admin") ? "#home" : (window.location.hash || "#home"),
+            order_id: orderIdOverride || (activeInvoice ? activeInvoice.order_id : ""),
+            referrer: document.referrer || "Direct"
+          })
+        }).catch(() => {});
+      } catch {}
+    }
+
+    function notify(msg, kind) {
+      const host = document.getElementById("toastStack");
+      if (!host) return;
+      const d = document.createElement("div");
+      d.className = "toast-item";
+      d.style.borderColor = kind === "err" ? "rgba(244,63,94,0.55)" : kind === "ok" ? "rgba(255,255,255,0.72)" : "rgba(255,255,255,0.38)";
+      d.textContent = msg;
+      host.appendChild(d);
+      setTimeout(() => d.remove(), 3800);
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target && e.target.closest ? e.target.closest(".card") : null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+
+    function triggerConfetti() {
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const c = document.getElementById("confettiCanvas");
+        if (!c) return;
+        const ctx = c.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const vw = window.innerWidth, vh = window.innerHeight;
+        c.width = vw * dpr; c.height = vh * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const palette = ["#ffffff", "#f4f4f5", "#d4d4d8", "#a1a1aa", "#52525b"];
+        const pieces = Array.from({ length: 84 }, () => ({
+          x: vw * (0.25 + Math.random() * 0.5), y: vh * 0.25,
+          vx: (Math.random() - 0.5) * 10, vy: -Math.random() * 11 - 2,
+          r: 3 + Math.random() * 4, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25,
+          col: palette[Math.floor(Math.random() * palette.length)], a: 1
+        }));
+        function step() {
+          ctx.clearRect(0, 0, vw, vh);
+          let alive = 0;
+          for (const p of pieces) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vr; p.a -= 0.011;
+            if (p.a <= 0 || p.y > vh + 20) continue;
+            alive++;
+            ctx.save(); ctx.globalAlpha = Math.max(0, p.a); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.col; ctx.fillRect(-p.r, -p.r * 0.55, p.r * 2, p.r * 1.1); ctx.restore();
+          }
+          if (alive > 0) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, vw, vh);
+        }
+        requestAnimationFrame(step);
+      } catch {}
+    }
+
+    function createCoinBadge(coinKey) {
+      const box = document.createElement("span");
+      box.className = "coin-badge";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "17"); svg.setAttribute("height", "17");
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      if (coinKey === "sol") {
+        p.setAttribute("fill", "#ffffff");
+        p.setAttribute("d", "M4.5 16.5h13l2 2h-13l-2-2zm0-5.5h15l-2 2h-15l2-2zm2-5.5h13l-2 2h-13l2-2z");
+      } else if (coinKey === "ltc") {
+        p.setAttribute("fill", "#f4f4f5");
+        p.setAttribute("d", "M10.4 4h3.5l-1.9 7.2 2.4-.9-.6 2.1-2.4.9-.9 3.4H18l-.8 3H6.5l1.5-5.6-1.9.7.6-2.1 1.9-.7L10.4 4z");
+      } else if (coinKey === "usdt_polygon") {
+        p.setAttribute("fill", "#d4d4d8");
+        p.setAttribute("d", "M5 5h14v3.2h-5.2v2.4c3.4.2 6 .9 6 1.8s-2.6 1.6-6 1.8V20h-3.6v-5.8c-3.4-.2-6-.9-6-1.8s2.6-1.6 6-1.8V8.2H5V5zm7 8.4c3 0 5-.5 5-.9s-2-.9-5-.9-5 .5-5 .9 2 .9 5 .9z");
+      } else {
+        p.setAttribute("fill", "#ffffff");
+        p.setAttribute("d", "M5 5h14v3.2h-5.2v2.4c3.4.2 6 .9 6 1.8s-2.6 1.6-6 1.8V20h-3.6v-5.8c-3.4-.2-6-.9-6-1.8s2.6-1.6 6-1.8V8.2H5V5zm7 8.4c3 0 5-.5 5-.9s-2-.9-5-.9-5 .5-5 .9 2 .9 5 .9z");
+      }
+      svg.appendChild(p); box.appendChild(svg); return box;
+    }
+
+    function setHashRoute(h) {
+      const target = "#" + String(h || "home").replace(/^#/, "");
+      if (window.location.hash !== target) history.replaceState(null, "", target);
+    }
+
+    function switchTab(tab, skipHash) {
+      if (tab === "admin" && authRole !== "admin") tab = "home";
+      if (tab === "orders" && (!authToken || authRole === "admin")) tab = authRole === "admin" ? "admin" : "home";
+      if (!["home", "autobuy", "redeem", "orders", "admin"].includes(tab)) tab = "home";
+      activeTab = tab;
+      document.body.classList.toggle("admin-only-mode", tab === "admin");
+      document.querySelectorAll(".nav-tab, .dock-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["home", "autobuy", "redeem", "orders", "admin"].forEach(t => show(document.getElementById("view-" + t), t === tab));
+      if (!skipHash) {
+        if (tab === "autobuy" && activeInvoice) setHashRoute("invoice/" + encodeURIComponent(activeInvoice.order_id));
+        else setHashRoute(tab);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!skipHash) sendVisitLog(tab);
+    }
+
+    function updateAuthUI() {
+      const signedIn = Boolean(authToken && authEmail);
+      const isAdmin = signedIn && authRole === "admin";
+      const isCust = signedIn && !isAdmin;
+      const btnAuth = document.getElementById("btnAuthAction");
+      if (btnAuth) {
+        btnAuth.textContent = !signedIn ? "Login" : (isAdmin ? "Admin Panel" : "My Orders");
+      }
+      show(document.getElementById("btnNavOrders"), isCust);
+      show(document.getElementById("dockOrdersTab"), isCust);
+      show(document.getElementById("btnStripOrders"), isCust);
+      show(document.getElementById("btnStripAdmin"), isAdmin);
+      show(document.getElementById("btnStripLogout"), signedIn);
+      const statusTxt = document.getElementById("accountStatusText");
+      if (statusTxt) {
+        statusTxt.textContent = !signedIn
+          ? "Sign in with your email OTP to view your orders & boost keys"
+          : (isAdmin ? ("Signed in as " + authEmail + " · Verified Admin") : ("Signed in as " + authEmail));
+      }
+      if (isCust) {
+        const abEl = document.getElementById("abEmailInput");
+        const rEl = document.getElementById("rEmail");
+        if (abEl && !abEl.value) abEl.value = authEmail;
+        if (rEl && !rEl.value) rEl.value = authEmail;
+      }
+    }
+
+    function persistAuthSession(token, email, role) {
+      authToken = token || "";
+      authEmail = email || "";
+      authRole = role || "";
+      try {
+        if (authToken) {
+          localStorage.setItem("chico_auth_token", authToken);
+          localStorage.setItem("chico_auth_email", authEmail);
+          localStorage.setItem("chico_auth_role", authRole);
+        } else {
+          localStorage.removeItem("chico_auth_token");
+          localStorage.removeItem("chico_auth_email");
+          localStorage.removeItem("chico_auth_role");
+        }
+      } catch {}
+      updateAuthUI();
+    }
+
+    function openLoginModal() {
+      if (!validUrl(apiUrl)) {
+        notify("Set your Bot API URL first to sign in.", "err");
+        document.getElementById("apiUrlInput").value = apiUrl;
+        show(document.getElementById("apiModal"), true);
+        return;
+      }
+      show(document.getElementById("loginModalErr"), false);
+      show(document.getElementById("loginModalOk"), false);
+      show(document.getElementById("loginEmailForm"), true);
+      show(document.getElementById("loginOtpForm"), false);
+      document.getElementById("loginModalTitle").textContent = "Sign In with Email";
+      document.getElementById("loginModalDesc").textContent = "Enter your email address. We will send a 6-digit verification code to load your account.";
+      if (authEmail) document.getElementById("loginEmailInput").value = authEmail;
+      show(document.getElementById("loginModal"), true);
+      setTimeout(() => document.getElementById("loginEmailInput").focus(), 40);
+    }
+
+    function renderCoins() {
+      const list = (serverInfo && serverInfo.coins && serverInfo.coins.length) ? serverInfo.coins : DEFAULT_COINS;
+      const grid = document.getElementById("abCoinGrid");
+      const row = document.getElementById("homeNetworksRow");
+      grid.replaceChildren(); row.replaceChildren();
+      list.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-card" + (abCoin === c.key ? " active" : "");
+        btn.style.display = "flex"; btn.style.alignItems = "center"; btn.style.gap = "10px";
+        const meta = document.createElement("div");
+        const t = document.createElement("div"); t.style.fontWeight = "800"; t.style.fontSize = "13px"; t.textContent = c.label;
+        const s = document.createElement("div"); s.style.fontSize = "11px"; s.style.color = "#9ca3af"; s.textContent = c.network;
+        meta.append(t, s); btn.append(createCoinBadge(c.key), meta);
+        btn.onclick = () => { abCoin = c.key; renderCoins(); updateEstimate(); };
+        grid.appendChild(btn);
+
+        const item = document.createElement("div");
+        item.style.display = "flex"; item.style.alignItems = "center"; item.style.gap = "8px"; item.style.fontSize = "12px"; item.style.fontWeight = "700";
+        const span = document.createElement("span"); span.textContent = c.label;
+        const small = document.createElement("span"); small.style.color = "#9ca3af"; small.style.fontWeight = "500"; small.textContent = "· " + c.network;
+        item.append(createCoinBadge(c.key), span, small);
+        row.appendChild(item);
+      });
+    }
+
+    function updateEstimate() {
+      const p1 = (serverInfo && serverInfo.pricing && serverInfo.pricing.price_2x_1m) || 0.45;
+      const p3 = (serverInfo && serverInfo.pricing && serverInfo.pricing.price_2x_3m) || 0.70;
+      const st = (serverInfo && serverInfo.stock) || {};
+      const s1 = Number(st.effective_boosts_1m ?? st.boosts_1m ?? 0);
+      const s3 = Number(st.effective_boosts_3m ?? st.boosts_3m ?? 0);
+      const q = Math.max(2, Math.min(200, abBoosts % 2 === 0 ? abBoosts : abBoosts + 1));
+      const tot = ((q / 2) * (abMonths === 3 ? p3 : p1)).toFixed(2);
+      const list = (serverInfo && serverInfo.coins && serverInfo.coins.length) ? serverInfo.coins : DEFAULT_COINS;
+      const cur = list.find(c => c.key === abCoin) || list[0];
+      document.getElementById("abRate1m").textContent = s1 + "x unreserved · $" + Number(p1).toFixed(2) + " / 2x";
+      document.getElementById("abRate3m").textContent = s3 + "x unreserved · $" + Number(p3).toFixed(2) + " / 2x";
+      document.getElementById("abSumPkg").textContent = q + "x · " + abMonths + " Month" + (abMonths > 1 ? "s" : "");
+      document.getElementById("abSumStock").textContent = (abMonths === 3 ? s3 : s1) + "x boosts";
+      document.getElementById("abSumNet").textContent = cur ? cur.network : abCoin;
+      document.getElementById("abSumTotal").textContent = "$" + tot;
+      document.getElementById("abSubmitBtn").textContent = "Generate Crypto Invoice ($" + tot + " USD)";
+      document.querySelectorAll("#abQuickQty .chip").forEach(ch => ch.classList.toggle("active", Number(ch.dataset.qty) === q));
+    }
+
+    async function loadServerInfo() {
+      document.getElementById("apiUrlInput").value = apiUrl;
+      const dot = document.getElementById("connDot");
+      const lbl = document.getElementById("connLabel");
+      if (!validUrl(apiUrl)) {
+        apiConnected = false;
+        dot.className = "live-dot idle"; lbl.textContent = "Set Bot API URL";
+        renderCoins(); updateEstimate(); return;
+      }
+      try {
+        const res = await fetch(apiUrl + "/api/info");
+        const j = await res.json();
+        if (!res.ok || !j.ok) throw new Error(j.error || "Offline");
+        serverInfo = j; apiConnected = true;
+        dot.className = "live-dot pulse"; lbl.textContent = "Connected to Bot API";
+        const name = j.server_name || "Chico Booster";
+        const st = j.stock || {};
+        const s1 = Number(st.effective_boosts_1m ?? st.boosts_1m ?? 0);
+        const s3 = Number(st.effective_boosts_3m ?? st.boosts_3m ?? 0);
+        const p1 = (j.pricing && j.pricing.price_2x_1m) || 0.45;
+        const p3 = (j.pricing && j.pricing.price_2x_3m) || 0.70;
+        document.getElementById("topServerName").textContent = name;
+        document.getElementById("stat1m").textContent = s1 + "x";
+        document.getElementById("stat3m").textContent = s3 + "x";
+        document.getElementById("rate1m").textContent = "$" + Number(p1).toFixed(2) + " / 2x boosts";
+        document.getElementById("rate3m").textContent = "$" + Number(p3).toFixed(2) + " / 2x boosts";
+        document.getElementById("statGuildVal").textContent = j.member_count ? String(j.member_count) : "Live";
+        document.getElementById("statGuildSub").textContent = j.boost_level ? ("Lv." + j.boost_level + " (" + (j.boost_count || 0) + " boosts)") : "Instant DM receipts";
+        if (j.discord_url && validUrl(j.discord_url)) document.getElementById("btnDiscordTop").href = j.discord_url;
+        document.getElementById("abTosBody").textContent = j.tos_text || "1. Verify Plan & Quantity.\n2. Send exact amount on selected network.\n3. Instant key delivery upon confirmation.";
+
+        const gifUrl = apiUrl + "/api/avatar.gif?t=" + Date.now();
+        const box = document.getElementById("topBrandIcon");
+        const orb = document.getElementById("heroOrbCore");
+        const img = document.createElement("img");
+        img.src = gifUrl; img.alt = name; img.referrerPolicy = "no-referrer";
+        img.onload = () => {
+          box.replaceChildren(img);
+          const orbImg = document.createElement("img");
+          orbImg.src = gifUrl; orbImg.alt = name; orbImg.referrerPolicy = "no-referrer";
+          orb.replaceChildren(orbImg);
+        };
+        renderCoins(); updateEstimate();
+        if (!initialVisitSent) {
+          initialVisitSent = true;
+          sendVisitLog(activeTab, activeInvoice ? activeInvoice.order_id : "");
+        }
+      } catch {
+        apiConnected = false;
+        dot.className = "live-dot idle"; lbl.textContent = "Offline · Check API URL";
+        renderCoins(); updateEstimate();
+      }
+    }
+
+    function showInvoiceView(inv, skipHash) {
+      activeInvoice = inv;
+      try { localStorage.setItem("chico_active_invoice_snapshot", JSON.stringify(inv)); } catch {}
+      show(document.getElementById("abCheckoutGrid"), false);
+      show(document.getElementById("abInvoiceGrid"), true);
+      if (!skipHash && inv.order_id) setHashRoute("invoice/" + encodeURIComponent(inv.order_id));
+
+      document.getElementById("invCoinBadge").replaceChildren(createCoinBadge(inv.coin));
+      document.getElementById("invOrderId").textContent = inv.order_id || "";
+      const st = String(inv.status || "AWAITING_TX").toUpperCase();
+      const tag = document.getElementById("invStatusTag");
+      tag.textContent = inv.delivered ? "COMPLETED" : st.replace(/_/g, " ");
+      tag.className = "status-tag " + (inv.delivered ? "ok" : st === "UNDERPAID" ? "warn" : st === "EXPIRED" ? "err" : (st === "DETECTED" || st === "CONFIRMING") ? "info" : "");
+
+      document.getElementById("invAmt").textContent = (inv.expected_amount || "") + " " + (inv.symbol || "");
+      document.getElementById("invUsdSub").textContent = "$" + Number(inv.usd_total || 0).toFixed(2) + " USD";
+      const reqC = Math.max(1, Number(inv.required_confs || 1));
+      document.getElementById("invConfsSub").textContent = "Confirmations: " + (inv.confirmations || 0) + " / " + reqC;
+      document.getElementById("invNetLabel").textContent = "Unique Deposit Address (" + (inv.network_label || "") + ")";
+      document.getElementById("invAddr").textContent = inv.deposit_address || "";
+      document.getElementById("invSidePkg").textContent = inv.boosts + "x · " + inv.months + "m";
+      document.getElementById("invSideEmail").textContent = inv.buyer_email || "";
+      document.getElementById("invSideRec").textContent = (inv.received_amount || "0") + " " + (inv.symbol || "");
+      if (inv.deposit_address) {
+        document.getElementById("invQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=" + encodeURIComponent(inv.deposit_address);
+      }
+
+      const pct = inv.delivered ? 100 : Math.min(95, Math.max(12, Math.round(((inv.confirmations || 0) / reqC) * 100)));
+      document.getElementById("invProgressFill").style.width = pct + "%";
+
+      const expBtn = document.getElementById("invExplorerLink");
+      if (inv.tx_hash && EXPLORERS[inv.coin]) { expBtn.href = EXPLORERS[inv.coin](inv.tx_hash); show(expBtn, true); }
+      else show(expBtn, false);
+
+      const det = document.getElementById("invDetectedBox");
+      if ((st === "DETECTED" || st === "CONFIRMING") && !inv.delivered) {
+        show(det, true);
+        document.getElementById("invDetectedDesc").textContent = (inv.received_amount || "") + " " + (inv.symbol || "") + " · " + (inv.confirmations || 0) + "/" + reqC + " confirmations" + (inv.tx_hash ? (" · TX: " + inv.tx_hash) : "");
+      } else show(det, false);
+
+      const warn = document.getElementById("invWarningBox");
+      if (st === "UNDERPAID" && !inv.delivered) {
+        show(warn, true);
+        document.getElementById("invWarningTitle").textContent = "Partial Payment Detected";
+        document.getElementById("invWarningDesc").textContent = "Received " + (inv.received_amount || "0") + " " + (inv.symbol || "") + ". Send " + (inv.shortfall_amount || "remaining") + " " + (inv.symbol || "") + " remaining and click Rescan / Pay More (15m).";
+      } else if (st === "EXPIRED" && !inv.delivered) {
+        show(warn, true);
+        document.getElementById("invWarningTitle").textContent = "Invoice Window Expired";
+        document.getElementById("invWarningDesc").textContent = "Already transferred funds? Click Rescan / Pay More (15m) to reopen blockchain scanning.";
+      } else show(warn, false);
+
+      const delBox = document.getElementById("invDeliveredBox");
+      if (inv.delivered && inv.delivered_key) {
+        show(delBox, true);
+        show(document.getElementById("btnRescan"), false);
+        document.getElementById("invDeliveredKey").textContent = inv.delivered_key;
+        if (lastCelebratedKey !== inv.delivered_key) {
+          lastCelebratedKey = inv.delivered_key;
+          triggerConfetti();
+        }
+      } else {
+        show(delBox, false);
+        show(document.getElementById("btnRescan"), true);
+      }
+    }
+
+    function startInvoiceTimers() {
+      if (abTickTimer) clearInterval(abTickTimer);
+      if (abPollTimer) clearInterval(abPollTimer);
+      const tick = () => {
+        if (!activeInvoice) return;
+        const el = document.getElementById("invTimer");
+        if (activeInvoice.delivered) { el.textContent = "DONE"; el.style.color = "#ffffff"; return; }
+        const rem = Math.max(0, Math.floor((activeInvoice.expires_at || 0) - Date.now() / 1000));
+        el.textContent = rem > 0 ? (String(Math.floor(rem / 60)).padStart(2, "0") + ":" + String(rem % 60).padStart(2, "0")) : "EXPIRED";
+        el.style.color = rem <= 120 ? "#f43f5e" : "#ffffff";
+      };
+      tick();
+      abTickTimer = setInterval(tick, 1000);
+      abPollTimer = setInterval(async () => {
+        if (!activeInvoice || activeInvoice.delivered || !validUrl(apiUrl)) return;
+        try {
+          const r = await fetch(apiUrl + "/api/autobuy/status/" + encodeURIComponent(activeInvoice.order_id));
+          const j = await r.json();
+          if (j.ok) {
+            showInvoiceView(Object.assign({}, activeInvoice, j), true);
+            if (j.delivered) clearInterval(abPollTimer);
+          }
+        } catch {}
+      }, 5000);
+    }
+
+    async function loadInvoiceById(oid, skipHash) {
+      const cleanId = String(oid || "").trim().toUpperCase();
+      if (!cleanId) return;
+      switchTab("autobuy", true);
+      if (!skipHash) setHashRoute("invoice/" + encodeURIComponent(cleanId));
+      const abErr = document.getElementById("abErr");
+      show(abErr, false);
+      if (!validUrl(apiUrl)) {
+        try {
+          const snapRaw = localStorage.getItem("chico_active_invoice_snapshot");
+          if (snapRaw) {
+            const snap = JSON.parse(snapRaw);
+            if (snap && String(snap.order_id || "").toUpperCase() === cleanId) {
+              showInvoiceView(snap, true);
+            }
+          }
+        } catch {}
+        abErr.textContent = "Click API URL at the top (or open a link with ?api=BOT_URL) to connect & track live invoice " + cleanId + ".";
+        show(abErr, true); return;
+      }
+      try {
+        const r = await fetch(apiUrl + "/api/autobuy/status/" + encodeURIComponent(cleanId));
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || ("Invoice " + cleanId + " not found."));
+        showInvoiceView(j, true);
+        if (!j.delivered) startInvoiceTimers();
+        sendVisitLog("invoice", cleanId);
+      } catch (err) {
+        abErr.textContent = err && err.message ? err.message : "Could not load invoice.";
+        show(abErr, true);
+      }
+    }
+
+    // Event bindings
+    document.getElementById("btnHomeBrand").onclick = () => switchTab("home");
+    document.querySelectorAll(".nav-tab, .dock-tab").forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
+    document.getElementById("btnHeroBuy").onclick = () => { activeInvoice = null; show(document.getElementById("abCheckoutGrid"), true); show(document.getElementById("abInvoiceGrid"), false); switchTab("autobuy"); };
+    document.getElementById("btnHeroRedeem").onclick = () => switchTab("redeem");
+    document.getElementById("btnHeroTrack").onclick = () => {
+      if (authToken && authRole === "admin") enterAdminMode();
+      else if (authToken && authRole === "customer") { switchTab("orders"); loadUserOrders(); }
+      else openLoginModal();
+    };
+    document.getElementById("btnAuthAction").onclick = () => {
+      if (authToken && authRole === "admin") enterAdminMode();
+      else if (authToken && authRole === "customer") { switchTab("orders"); loadUserOrders(); }
+      else openLoginModal();
+    };
+    document.getElementById("btnStripOrders").onclick = () => { switchTab("orders"); loadUserOrders(); };
+    document.getElementById("btnStripAdmin").onclick = () => enterAdminMode();
+    document.getElementById("btnStripLogout").onclick = performLogout;
+    document.getElementById("btnRefreshOrders").onclick = loadUserOrders;
+    document.getElementById("btnOrdersBuyMore").onclick = () => { activeInvoice = null; show(document.getElementById("abCheckoutGrid"), true); show(document.getElementById("abInvoiceGrid"), false); switchTab("autobuy"); };
+    document.getElementById("btnOrdersSignOut").onclick = performLogout;
+
+    document.getElementById("btnOpenApiModal").onclick = () => { document.getElementById("apiUrlInput").value = apiUrl; show(document.getElementById("apiModal"), true); };
+    document.getElementById("btnCancelApiModal").onclick = () => show(document.getElementById("apiModal"), false);
+    document.getElementById("btnSaveApiUrl").onclick = () => {
+      const v = document.getElementById("apiUrlInput").value.trim().replace(/\/+$/, "");
+      if (v && !validUrl(v)) { notify("URL must start with https:// or http://", "err"); return; }
+      apiUrl = v;
+      try { if (v) localStorage.setItem("chico_bot_api_url", v); else localStorage.removeItem("chico_bot_api_url"); } catch {}
+      show(document.getElementById("apiModal"), false);
+      initialVisitSent = false;
+      loadServerInfo().then(verifyStoredAuthSession);
+      restoreFromHash();
+    };
+
+    document.getElementById("abTrackForm").onsubmit = (e) => {
+      e.preventDefault();
+      const v = document.getElementById("abTrackInput").value.trim().toUpperCase();
+      if (v) loadInvoiceById(v);
+    };
+
+    document.querySelectorAll("#abDurationGrid .choice-card").forEach(b => {
+      b.onclick = () => {
+        abMonths = Number(b.dataset.months) === 3 ? 3 : 1;
+        document.querySelectorAll("#abDurationGrid .choice-card").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        updateEstimate();
+      };
+    });
+    document.querySelectorAll("#abQuickQty .chip").forEach(c => {
+      c.onclick = () => { abBoosts = Number(c.dataset.qty); document.getElementById("abBoostsInput").value = String(abBoosts); updateEstimate(); };
+    });
+    document.getElementById("abBoostsInput").oninput = (e) => { abBoosts = Math.max(2, Math.min(200, Number(e.target.value) || 2)); updateEstimate(); };
+    document.getElementById("btnToggleTos").onclick = () => document.getElementById("abTosBody").classList.toggle("hidden");
+
+    document.getElementById("autobuyForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("abErr"); show(errBox, false);
+      if (!validUrl(apiUrl)) { errBox.textContent = "Connect your live bot API URL first (click API URL in header)."; show(errBox, true); return; }
+      const email = document.getElementById("abEmailInput").value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { errBox.textContent = "Enter a valid delivery email address."; show(errBox, true); return; }
+      if (!document.getElementById("abTosCheck").checked) { errBox.textContent = "Please accept the Terms of Service."; show(errBox, true); return; }
+      const q = Math.max(2, Math.min(200, abBoosts % 2 === 0 ? abBoosts : abBoosts + 1));
+      const btn = document.getElementById("abSubmitBtn");
+      btn.disabled = true; btn.textContent = "Generating Invoice...";
+      try {
+        const r = await fetch(apiUrl + "/api/autobuy/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ months: abMonths, boosts: q, coin: abCoin, email, tos_accepted: true })
+        });
+        const j = await r.json();
+        if (!r.ok || !j.ok) { errBox.textContent = j.error || "Invoice creation failed."; show(errBox, true); }
+        else { showInvoiceView(j); startInvoiceTimers(); }
+      } catch (err) {
+        errBox.textContent = "Connection error: " + (err && err.message ? err.message : "Network");
+        show(errBox, true);
+      } finally {
+        btn.disabled = false; updateEstimate();
+      }
+    };
+
+    document.getElementById("btnBackStore").onclick = () => {
+      activeInvoice = null;
+      if (abPollTimer) clearInterval(abPollTimer);
+      if (abTickTimer) clearInterval(abTickTimer);
+      show(document.getElementById("abInvoiceGrid"), false);
+      show(document.getElementById("abCheckoutGrid"), true);
+      setHashRoute("autobuy");
+    };
+    document.getElementById("btnCopyAddr").onclick = () => { if (activeInvoice) { navigator.clipboard.writeText(activeInvoice.deposit_address || ""); notify("Deposit address copied", "ok"); } };
+    document.getElementById("btnCopyAmt").onclick = () => { if (activeInvoice) { navigator.clipboard.writeText(activeInvoice.expected_amount || ""); notify("Crypto amount copied", "ok"); } };
+    document.getElementById("btnCompCopy").onclick = () => { if (activeInvoice && activeInvoice.delivered_key) { navigator.clipboard.writeText(activeInvoice.delivered_key); notify("License key copied", "ok"); } };
+    document.getElementById("btnCompRedeem").onclick = () => {
+      if (!activeInvoice || !activeInvoice.delivered_key) return;
+      document.getElementById("rKey").value = activeInvoice.delivered_key;
+      if (activeInvoice.buyer_email) document.getElementById("rEmail").value = activeInvoice.buyer_email;
+      switchTab("redeem");
+    };
+    document.getElementById("btnCopyMobileUrl").onclick = () => {
+      if (!activeInvoice || !activeInvoice.order_id) return;
+      const base = window.location.origin + window.location.pathname;
+      const share = validUrl(apiUrl) ? (base + "?api=" + encodeURIComponent(apiUrl) + "#invoice/" + encodeURIComponent(activeInvoice.order_id)) : (base + "#invoice/" + encodeURIComponent(activeInvoice.order_id));
+      navigator.clipboard.writeText(share);
+      notify("Shareable mobile URL copied", "ok");
+    };
+    document.getElementById("btnRescan").onclick = async () => {
+      if (!activeInvoice || !validUrl(apiUrl)) return;
+      const btn = document.getElementById("btnRescan");
+      const errBox = document.getElementById("invErr"); show(errBox, false);
+      btn.disabled = true; btn.textContent = "Rescanning...";
+      try {
+        const r = await fetch(apiUrl + "/api/autobuy/rescan/" + encodeURIComponent(activeInvoice.order_id), { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        const j = await r.json();
+        if (!r.ok || !j.ok) { errBox.textContent = j.error || "Rescan failed."; show(errBox, true); }
+        else { showInvoiceView(Object.assign({}, activeInvoice, j), true); startInvoiceTimers(); notify(j.message || "Rescan active for 15m", "ok"); }
+      } catch (err) {
+        errBox.textContent = "Rescan failed: " + (err && err.message ? err.message : "Network");
+        show(errBox, true);
+      } finally {
+        btn.disabled = false; btn.textContent = "Rescan / Pay More (15m)";
+      }
+    };
+
+    // Redeem Flow
+    function startRedeemPoller(jobId) {
+      show(document.getElementById("rIdleHint"), false);
+      show(document.getElementById("rActiveBox"), true);
+      document.getElementById("rJobId").textContent = jobId;
+      document.getElementById("rJobTag").textContent = "RUNNING";
+      document.getElementById("rJobTag").className = "status-tag info";
+      document.getElementById("rProgressFill").style.width = "46%";
+      document.getElementById("rBoostsVal").textContent = "0x";
+      document.getElementById("rGuildVal").textContent = document.getElementById("rInvite").value.trim() || "Target Guild";
+      document.getElementById("rStatusDesc").textContent = "Leasing 1:1 proxies, joining server, humanizing & initializing Gateway online presence...";
+      const btn = document.getElementById("rSubmitBtn");
+      btn.disabled = true; btn.textContent = "Deploying Boosts...";
+      if (redeemPollTimer) clearInterval(redeemPollTimer);
+      redeemPollTimer = setInterval(async () => {
+        if (!validUrl(apiUrl)) return;
+        try {
+          const r = await fetch(apiUrl + "/api/redeem/status/" + encodeURIComponent(jobId));
+          const j = await r.json();
+          if (!j.ok) return;
+          if (j.status === "completed") {
+            clearInterval(redeemPollTimer);
+            btn.disabled = false; btn.textContent = "Deploy Boosts Now";
+            document.getElementById("rJobTag").textContent = "COMPLETED";
+            document.getElementById("rJobTag").className = "status-tag ok";
+            document.getElementById("rProgressFill").style.width = "100%";
+            document.getElementById("rBoostsVal").textContent = (j.boosts || 0) + "x";
+            document.getElementById("rGuildVal").textContent = j.guild_name || "Done";
+            document.getElementById("rStatusDesc").textContent = "Completed in " + (j.elapsed || 0) + "s · " + (j.dm_sent ? "DM receipt sent" : (j.dm_note || "Tokens active online"));
+            triggerConfetti();
+          } else if (j.status === "failed") {
+            clearInterval(redeemPollTimer);
+            btn.disabled = false; btn.textContent = "Deploy Boosts Now";
+            document.getElementById("rJobTag").textContent = "FAILED";
+            document.getElementById("rJobTag").className = "status-tag err";
+            document.getElementById("rProgressFill").style.width = "100%";
+            document.getElementById("rStatusDesc").textContent = j.error || "Boost execution failed.";
+          }
+        } catch {}
+      }, 2800);
+    }
+
+    document.getElementById("redeemForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("redeemErr"); show(errBox, false);
+      if (!validUrl(apiUrl)) { errBox.textContent = "Connect your live bot API URL first (click API URL in header)."; show(errBox, true); return; }
+      const btn = document.getElementById("rSubmitBtn");
+      btn.disabled = true; btn.textContent = "Deploying Boosts...";
+      try {
+        const r = await fetch(apiUrl + "/api/redeem", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            key: document.getElementById("rKey").value.trim(),
+            invite: document.getElementById("rInvite").value.trim(),
+            discord_username: document.getElementById("rDiscordUser").value.trim(),
+            email: document.getElementById("rEmail").value.trim(),
+            nickname: document.getElementById("rNick").value.trim(),
+            bio: document.getElementById("rBio").value.trim(),
+            avatar_url: document.getElementById("rAvatar").value.trim(),
+            banner_url: document.getElementById("rBanner").value.trim()
+          })
+        });
+        const j = await r.json();
+        if (!r.ok || !j.ok) { errBox.textContent = j.error || "Redeem failed."; show(errBox, true); btn.disabled = false; btn.textContent = "Deploy Boosts Now"; return; }
+        setHashRoute("success/" + encodeURIComponent(j.job_id));
+        startRedeemPoller(j.job_id);
+      } catch (err) {
+        errBox.textContent = "Connection error: " + (err && err.message ? err.message : "Network");
+        show(errBox, true);
+        btn.disabled = false; btn.textContent = "Deploy Boosts Now";
+      }
+    };
+
+    // Email OTP Authentication + Customer My Orders + Admin Console
+    async function requestLoginOtp(emailStr) {
+      const errEl = document.getElementById("loginModalErr");
+      const okEl = document.getElementById("loginModalOk");
+      show(errEl, false); show(okEl, false);
+      const cleanEmail = String(emailStr || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) {
+        errEl.textContent = "Enter a valid email address."; show(errEl, true); return false;
+      }
+      const btn = document.getElementById("btnSendOtp");
+      const rBtn = document.getElementById("btnResendOtp");
+      btn.disabled = true; rBtn.disabled = true; btn.textContent = "Sending OTP...";
+      const ctrl = new AbortController();
+      const tmo = setTimeout(() => ctrl.abort(), 22000);
+      try {
+        const r = await fetch(apiUrl + "/api/auth/request-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: cleanEmail }),
+          signal: ctrl.signal
+        });
+        const rawTxt = await r.text();
+        let j = {};
+        try { j = JSON.parse(rawTxt); } catch { j = { ok: false, error: rawTxt ? rawTxt.slice(0, 140) : ("HTTP " + r.status) }; }
+        if (!r.ok || !j.ok) {
+          errEl.textContent = j.error || "Could not send verification code."; show(errEl, true);
+          return false;
+        }
+        pendingOtpEmail = j.email || cleanEmail;
+        document.getElementById("otpSentToLbl").textContent = pendingOtpEmail;
+        document.getElementById("loginOtpInput").value = "";
+        show(document.getElementById("loginEmailForm"), false);
+        show(document.getElementById("loginOtpForm"), true);
+        okEl.textContent = j.message || ("Code sent to " + pendingOtpEmail);
+        show(okEl, true);
+        setTimeout(() => document.getElementById("loginOtpInput").focus(), 40);
+        return true;
+      } catch (err) {
+        errEl.textContent = err && err.name === "AbortError"
+          ? "Request timed out — bot API took too long to respond."
+          : ("Connection error: " + (err && err.message ? err.message : "Network"));
+        show(errEl, true);
+        return false;
+      } finally {
+        clearTimeout(tmo);
+        btn.disabled = false; rBtn.disabled = false; btn.textContent = "Send Verification Code";
+      }
+    }
+
+    document.getElementById("btnCloseLoginModal").onclick = () => show(document.getElementById("loginModal"), false);
+    document.getElementById("btnChangeLoginEmail").onclick = () => {
+      show(document.getElementById("loginModalErr"), false);
+      show(document.getElementById("loginModalOk"), false);
+      show(document.getElementById("loginOtpForm"), false);
+      show(document.getElementById("loginEmailForm"), true);
+    };
+    document.getElementById("btnResendOtp").onclick = () => {
+      if (pendingOtpEmail) requestLoginOtp(pendingOtpEmail);
+    };
+    document.getElementById("loginEmailForm").onsubmit = async (e) => {
+      e.preventDefault();
+      await requestLoginOtp(document.getElementById("loginEmailInput").value);
+    };
+
+    document.getElementById("loginOtpForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("loginModalErr");
+      const okEl = document.getElementById("loginModalOk");
+      show(errEl, false); show(okEl, false);
+      const code = document.getElementById("loginOtpInput").value.replace(/\D+/g, "");
+      if (code.length !== 6) {
+        errEl.textContent = "Enter the 6-digit verification code from your email."; show(errEl, true); return;
+      }
+      const btn = document.getElementById("btnVerifyOtp");
+      btn.disabled = true; btn.textContent = "Verifying...";
+      const ctrl = new AbortController();
+      const tmo = setTimeout(() => ctrl.abort(), 18000);
+      try {
+        const r = await fetch(apiUrl + "/api/auth/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: pendingOtpEmail, code }),
+          signal: ctrl.signal
+        });
+        const rawTxt = await r.text();
+        let j = {};
+        try { j = JSON.parse(rawTxt); } catch { j = { ok: false, error: rawTxt ? rawTxt.slice(0, 140) : ("HTTP " + r.status) }; }
+        if (!r.ok || !j.ok) {
+          errEl.textContent = j.error || "Verification failed."; show(errEl, true); return;
+        }
+        persistAuthSession(j.token, j.email, j.role);
+        show(document.getElementById("loginModal"), false);
+        notify("Signed in as " + j.email, "ok");
+        if (j.role === "admin") {
+          enterAdminMode();
+        } else {
+          switchTab("orders");
+          loadUserOrders();
+        }
+      } catch (err) {
+        errEl.textContent = err && err.name === "AbortError"
+          ? "Verification timed out — check bot console or try again."
+          : ("Connection error: " + (err && err.message ? err.message : "Network"));
+        show(errEl, true);
+      } finally {
+        clearTimeout(tmo);
+        btn.disabled = false; btn.textContent = "Verify Code & Sign In";
+      }
+    };
+
+    async function loadUserOrders() {
+      if (!authToken || !validUrl(apiUrl) || authRole === "admin") return;
+      const errEl = document.getElementById("ordersErr"); show(errEl, false);
+      document.getElementById("ordersHeaderEmail").textContent = "Orders for " + authEmail;
+      try {
+        const r = await fetch(apiUrl + "/api/user/orders", { headers: { Authorization: "Bearer " + authToken } });
+        const j = await r.json();
+        if (r.status === 401) {
+          persistAuthSession("", "", "");
+          switchTab("home");
+          notify("Session expired. Sign in again.", "err");
+          return;
+        }
+        if (!r.ok || !j.ok) {
+          errEl.textContent = j.error || "Could not load orders."; show(errEl, true); return;
+        }
+        if (j.role === "admin") {
+          persistAuthSession(authToken, j.email, "admin");
+          enterAdminMode();
+          return;
+        }
+        const sum = j.summary || {};
+        document.getElementById("ordStatTotal").textContent = String(sum.total_orders || 0);
+        document.getElementById("ordStatKeys").textContent = String(sum.delivered_keys || 0);
+        document.getElementById("ordStatBoosts").textContent = String(sum.total_boosts_bought || 0) + "x";
+        document.getElementById("ordStatRedeems").textContent = String(sum.total_redeems || 0);
+
+        const ob = document.getElementById("userOrdersBody");
+        ob.replaceChildren();
+        const abList = j.autobuy_orders || [];
+        const manList = j.manual_orders || [];
+        if (!abList.length && !manList.length) {
+          const tr = document.createElement("tr"); const td = document.createElement("td");
+          td.colSpan = 6; td.style.textAlign = "center"; td.style.color = "#9ca3af";
+          td.textContent = "No orders found for " + authEmail + " yet.";
+          tr.appendChild(td); ob.appendChild(tr);
+        } else {
+          abList.forEach(o => {
+            const tr = document.createElement("tr");
+            const tdId = document.createElement("td"); tdId.className = "mono"; tdId.style.fontWeight = "700"; tdId.textContent = o.order_id || "";
+            const tdPkg = document.createElement("td"); tdPkg.textContent = (o.boosts || 0) + "x · " + (o.months || 1) + "M ($" + Number(o.usd_total || 0).toFixed(2) + ")";
+            const tdPay = document.createElement("td"); tdPay.className = "mono"; tdPay.textContent = (o.coin_label || "") + " · " + (o.received_amount || o.expected_amount || "") + " " + (o.symbol || "");
+            const tdKey = document.createElement("td"); tdKey.className = "mono";
+            if (o.delivered_key) {
+              tdKey.style.color = "#ffffff";
+              tdKey.textContent = o.delivered_key + (o.key_state ? (" (" + o.key_state + ")") : "");
+            } else {
+              tdKey.style.color = "#9ca3af"; tdKey.textContent = "Pending payment";
+            }
+            const tdSt = document.createElement("td");
+            const stTag = document.createElement("span");
+            const stClean = String(o.status || "").toUpperCase();
+            stTag.className = "status-tag " + (o.delivered ? "ok" : stClean === "EXPIRED" ? "err" : stClean === "UNDERPAID" ? "warn" : "info");
+            stTag.textContent = o.delivered ? "DELIVERED" : stClean.replace(/_/g, " ");
+            tdSt.appendChild(stTag);
+            const tdAct = document.createElement("td"); tdAct.style.textAlign = "right"; tdAct.style.whiteSpace = "nowrap";
+            const actWrap = document.createElement("div"); actWrap.style.display = "inline-flex"; actWrap.style.gap = "6px"; actWrap.style.flexWrap = "wrap"; actWrap.style.justifyContent = "flex-end";
+            if (o.delivered_key) {
+              const cBtn = document.createElement("button"); cBtn.type = "button"; cBtn.className = "btn btn-ghost btn-sm"; cBtn.textContent = "Copy Key";
+              cBtn.onclick = () => { navigator.clipboard.writeText(o.delivered_key); notify("Key copied", "ok"); };
+              actWrap.appendChild(cBtn);
+              if (o.key_state !== "redeemed") {
+                const rBtn = document.createElement("button"); rBtn.type = "button"; rBtn.className = "btn btn-mist btn-sm"; rBtn.textContent = "Redeem";
+                rBtn.onclick = () => {
+                  document.getElementById("rKey").value = o.delivered_key;
+                  document.getElementById("rEmail").value = authEmail;
+                  switchTab("redeem");
+                };
+                actWrap.appendChild(rBtn);
+              }
+            }
+            const invBtn = document.createElement("button"); invBtn.type = "button"; invBtn.className = "btn btn-ghost btn-sm"; invBtn.textContent = "Invoice";
+            invBtn.onclick = () => loadInvoiceById(o.order_id);
+            actWrap.appendChild(invBtn);
+            tdAct.appendChild(actWrap);
+            tr.append(tdId, tdPkg, tdPay, tdKey, tdSt, tdAct);
+            ob.appendChild(tr);
+          });
+          manList.forEach(m => {
+            const tr = document.createElement("tr");
+            const tdId = document.createElement("td"); tdId.className = "mono"; tdId.style.fontWeight = "700"; tdId.textContent = m.order_id || "MANUAL";
+            const tdPkg = document.createElement("td"); tdPkg.textContent = (m.boosts || m.amount || 0) + "x · " + (m.months || 1) + "M";
+            const tdPay = document.createElement("td"); tdPay.textContent = m.guild_name || "Server Order";
+            const tdKey = document.createElement("td"); tdKey.className = "mono"; tdKey.textContent = m.key || "—";
+            const tdSt = document.createElement("td"); const sp = document.createElement("span"); sp.className = "status-tag ok"; sp.textContent = "COMPLETED"; tdSt.appendChild(sp);
+            const tdAct = document.createElement("td"); tdAct.style.textAlign = "right"; tdAct.textContent = (m.created_at || "").slice(0, 10);
+            tr.append(tdId, tdPkg, tdPay, tdKey, tdSt, tdAct);
+            ob.appendChild(tr);
+          });
+        }
+
+        const rb = document.getElementById("userRedeemsBody");
+        rb.replaceChildren();
+        const rList = j.redeem_jobs || [];
+        if (!rList.length) {
+          const tr = document.createElement("tr"); const td = document.createElement("td");
+          td.colSpan = 5; td.style.textAlign = "center"; td.style.color = "#9ca3af";
+          td.textContent = "No web key redemptions found for " + authEmail + ".";
+          tr.appendChild(td); rb.appendChild(tr);
+        } else {
+          rList.forEach(rj => {
+            const tr = document.createElement("tr");
+            const td1 = document.createElement("td"); td1.className = "mono"; td1.style.fontWeight = "700"; td1.textContent = rj.job_id || "";
+            const td2 = document.createElement("td"); td2.className = "mono"; td2.textContent = rj.key || "";
+            const td3 = document.createElement("td"); td3.textContent = rj.guild_name || "";
+            const td4 = document.createElement("td"); td4.className = "mono"; td4.textContent = (rj.boosts || rj.amount || 0) + "x (" + (rj.months || 1) + "M)";
+            const td5 = document.createElement("td");
+            const tag = document.createElement("span");
+            tag.className = "status-tag " + (rj.status === "completed" ? "ok" : rj.status === "failed" ? "err" : "info");
+            tag.textContent = String(rj.status || "running").toUpperCase();
+            td5.appendChild(tag);
+            tr.append(td1, td2, td3, td4, td5);
+            rb.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        errEl.textContent = "Connection error: " + (err && err.message ? err.message : "Network");
+        show(errEl, true);
+      }
+    }
+
+    function enterAdminMode() {
+      if (!authToken || authRole !== "admin") return;
+      document.getElementById("admPortalStatus").textContent = "Email OTP Verified · Isolated Admin View";
+      document.getElementById("admSessionLbl").textContent = "Authenticated Admin · " + authEmail;
+      switchTab("admin");
+      loadAdminOverview();
+    }
+
+    async function performLogout() {
+      if (authToken && validUrl(apiUrl)) {
+        fetch(apiUrl + "/api/auth/logout", { method: "POST", headers: { Authorization: "Bearer " + authToken } }).catch(() => {});
+      }
+      persistAuthSession("", "", "");
+      switchTab("home");
+      notify("Signed out", "ok");
+    }
+
+    async function verifyStoredAuthSession() {
+      updateAuthUI();
+      if (!authToken || !validUrl(apiUrl)) return;
+      try {
+        const r = await fetch(apiUrl + "/api/auth/me", { headers: { Authorization: "Bearer " + authToken } });
+        if (r.status === 401) {
+          persistAuthSession("", "", "");
+          if (activeTab === "admin" || activeTab === "orders") switchTab("home");
+          return;
+        }
+        const j = await r.json();
+        if (r.ok && j.ok) {
+          persistAuthSession(authToken, j.email, j.role);
+          if (j.role === "admin" && (activeTab === "admin" || (window.location.hash || "").toLowerCase() === "#admin")) {
+            enterAdminMode();
+          } else if (j.role === "customer" && activeTab === "orders") {
+            loadUserOrders();
+          }
+        }
+      } catch {}
+    }
+
+    async function loadAdminOverview() {
+      if (!authToken || authRole !== "admin" || !validUrl(apiUrl)) return;
+      try {
+        const [ovR, smR] = await Promise.all([
+          fetch(apiUrl + "/api/admin/overview", { headers: { Authorization: "Bearer " + authToken } }),
+          fetch(apiUrl + "/api/admin/smtp", { headers: { Authorization: "Bearer " + authToken } })
+        ]);
+        if (ovR.status === 401 || smR.status === 401) {
+          persistAuthSession("", "", "");
+          switchTab("home");
+          notify("Admin session expired. Sign in again with Email OTP.", "err");
+          return;
+        }
+        const ov = await ovR.json();
+        const sm = await smR.json();
+        if (ov.ok) {
+          const st = ov.stock || {};
+          document.getElementById("adm1m").textContent = Number(st.effective_boosts_1m ?? st.boosts_1m ?? 0) + "x";
+          document.getElementById("adm3m").textContent = Number(st.effective_boosts_3m ?? st.boosts_3m ?? 0) + "x";
+          document.getElementById("admKeys").textContent = String(ov.active_keys_count || 0);
+          document.getElementById("admProxies").textContent = String((ov.proxies && ov.proxies.live) || 0);
+          const tbody = document.getElementById("admOrdersBody");
+          tbody.replaceChildren();
+          const list = ov.autobuy_orders || [];
+          if (!list.length) {
+            const tr = document.createElement("tr"); const td = document.createElement("td"); td.colSpan = 5; td.style.textAlign = "center"; td.style.color = "#9ca3af"; td.textContent = "No autobuy orders yet.";
+            tr.appendChild(td); tbody.appendChild(tr);
+          } else {
+            list.forEach(o => {
+              const tr = document.createElement("tr");
+              const td1 = document.createElement("td"); td1.className = "mono"; td1.style.fontWeight = "700"; td1.textContent = o.order_id || "";
+              const td2 = document.createElement("td"); td2.textContent = (o.boosts || 0) + "x " + (o.months || 1) + "M ($" + Number(o.usd_total || 0).toFixed(2) + ")";
+              const td3 = document.createElement("td"); td3.className = "mono"; td3.textContent = (o.coin_label || "") + " · " + (o.received_amount || o.expected_amount || "");
+              const td4 = document.createElement("td"); td4.className = "mono"; td4.style.color = o.delivered_key ? "#ffffff" : "#a1a1aa"; td4.textContent = o.delivered_key || o.status || "";
+              const td5 = document.createElement("td"); td5.style.textAlign = "right";
+              if (o.payout_tx_hash) {
+                const s = document.createElement("span"); s.className = "mono"; s.style.color = "#ffffff"; s.textContent = "Released"; td5.appendChild(s);
+              } else if (o.delivered) {
+                const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-mist btn-sm"; b.textContent = "Withdraw";
+                b.onclick = () => { payoutOrderId = o.order_id; document.getElementById("payoutOrdLabel").textContent = o.order_id; show(document.getElementById("payoutForm"), true); };
+                td5.appendChild(b);
+              } else {
+                const s = document.createElement("span"); s.style.color = "#9ca3af"; s.textContent = o.status || "pending"; td5.appendChild(s);
+              }
+              tr.append(td1, td2, td3, td4, td5); tbody.appendChild(tr);
+            });
+          }
+        }
+        const cfg = sm.smtp || sm;
+        if (sm.ok && cfg) {
+          document.getElementById("smtpHost").value = cfg.host || "smtp.gmail.com";
+          document.getElementById("smtpPort").value = String(cfg.port || 587);
+          document.getElementById("smtpUser").value = cfg.user || "";
+          document.getElementById("smtpProvider").value = cfg.api_provider || "";
+          document.getElementById("smtpSecret").value = "";
+          document.getElementById("smtpStatusTag").textContent = (cfg.has_password || cfg.has_api_key) ? "Credentials saved on server" : "Not configured yet";
+          document.getElementById("smtpSecretLbl").textContent = cfg.api_provider === "apps_script"
+            ? "Apps Script Web App URL (https://script.google.com/...)"
+            : (cfg.api_provider ? (String(cfg.api_provider).toUpperCase() + " API Key") : "Gmail App Password (16 chars)");
+        }
+      } catch (err) {
+        const errEl = document.getElementById("adminDashErr");
+        errEl.textContent = "Overview error: " + (err && err.message ? err.message : "Network");
+        show(errEl, true);
+      }
+    }
+
+    document.getElementById("btnAdminRefresh").onclick = loadAdminOverview;
+    document.getElementById("btnAdminLogout").onclick = performLogout;
+
+    document.getElementById("btnCreateKeys").onclick = async () => {
+      if (!authToken || authRole !== "admin" || !validUrl(apiUrl)) return;
+      const msgEl = document.getElementById("adminMsg"); const errEl = document.getElementById("adminDashErr");
+      show(msgEl, false); show(errEl, false);
+      try {
+        const r = await fetch(apiUrl + "/api/admin/keys/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + authToken },
+          body: JSON.stringify({ month: Number(document.getElementById("kGenMonth").value), amount: Number(document.getElementById("kGenAmount").value), quantity: Number(document.getElementById("kGenQty").value) })
+        });
+        const j = await r.json();
+        if (!r.ok || !j.ok) { errEl.textContent = j.error || "Key mint failed."; show(errEl, true); return; }
+        msgEl.textContent = "Created " + (j.keys ? j.keys.length : 0) + " key(s) & logged to Discord."; show(msgEl, true);
+        const box = document.getElementById("genKeysList"); box.replaceChildren();
+        (j.keys || []).forEach(k => {
+          const row = document.createElement("div"); row.style.display = "flex"; row.style.justifyContent = "space-between"; row.style.alignItems = "center";
+          const code = document.createElement("span"); code.className = "mono"; code.style.color = "#ffffff"; code.textContent = k;
+          const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-ghost btn-sm"; b.textContent = "Copy";
+          b.onclick = () => { navigator.clipboard.writeText(k); b.textContent = "Copied"; };
+          row.append(code, b); box.appendChild(row);
+        });
+        show(box, (j.keys || []).length > 0);
+        loadAdminOverview();
+      } catch (err) { errEl.textContent = "Create keys failed: " + (err && err.message ? err.message : "Network"); show(errEl, true); }
+    };
+
+    document.getElementById("btnRestock").onclick = async () => {
+      if (!authToken || authRole !== "admin" || !validUrl(apiUrl)) return;
+      const tokens = document.getElementById("restockTokens").value.trim(); if (!tokens) return;
+      const btn = document.getElementById("btnRestock"); const msgEl = document.getElementById("adminMsg"); const errEl = document.getElementById("adminDashErr");
+      const pw = document.getElementById("restockProgWrap"); const pf = document.getElementById("restockProgFill"); const pt = document.getElementById("restockProgText");
+      show(msgEl, false); show(errEl, false); btn.disabled = true; btn.textContent = "Validating...";
+      try {
+        const r = await fetch(apiUrl + "/api/admin/restock", {
+          method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + authToken },
+          body: JSON.stringify({ months: Number(document.getElementById("restockMonth").value), tokens })
+        });
+        const j = await r.json();
+        if (!r.ok || !j.ok) { errEl.textContent = j.error || "Restock failed."; show(errEl, true); btn.disabled = false; btn.textContent = "Validate & Add Tokens"; return; }
+        if (j.async && j.job_id) {
+          show(pw, true); pf.style.width = "10%"; pt.textContent = "Job " + j.job_id + ": Checking 0 / " + (j.total || 0);
+          const poll = setInterval(async () => {
+            try {
+              const sr = await fetch(apiUrl + "/api/admin/restock/status/" + encodeURIComponent(j.job_id), { headers: { Authorization: "Bearer " + authToken } });
+              const sj = await sr.json();
+              if (!sj.ok) return;
+              const tot = Math.max(1, Number(sj.total || 1)), chk = Number(sj.checked || 0);
+              pf.style.width = Math.min(100, Math.round((chk / tot) * 100)) + "%";
+              pt.textContent = "Checked " + chk + "/" + tot + " · Added " + (sj.added || 0) + " · Filtered " + (sj.filtered || 0);
+              if (sj.status === "completed") {
+                clearInterval(poll); document.getElementById("restockTokens").value = "";
+                msgEl.textContent = "Restock Done: Added " + sj.added + ", Filtered " + sj.filtered + ", Duplicates " + (sj.duplicates || 0) + ".";
+                show(msgEl, true); btn.disabled = false; btn.textContent = "Validate & Add Tokens"; loadAdminOverview();
+              } else if (sj.status === "failed") {
+                clearInterval(poll); errEl.textContent = sj.error || "Restock failed."; show(errEl, true); btn.disabled = false; btn.textContent = "Validate & Add Tokens";
+              }
+            } catch {}
+          }, 2000);
+        } else {
+          document.getElementById("restockTokens").value = "";
+          msgEl.textContent = "Checked " + (j.checked || 0) + " -> Added " + (j.added || 0) + ".";
+          show(msgEl, true); btn.disabled = false; btn.textContent = "Validate & Add Tokens"; loadAdminOverview();
+        }
+      } catch (err) { errEl.textContent = "Restock failed: " + (err && err.message ? err.message : "Network"); show(errEl, true); btn.disabled = false; btn.textContent = "Validate & Add Tokens"; }
+    };
+
+    document.getElementById("btnProxyScan").onclick = async () => {
+      if (!authToken || authRole !== "admin" || !validUrl(apiUrl)) return;
+      const btn = document.getElementById("btnProxyScan"); const msgEl = document.getElementById("adminMsg"); const errEl = document.getElementById("adminDashErr");
+      show(msgEl, false); show(errEl, false); btn.disabled = true; btn.textContent = "Scanning...";
+      try {
+        const r = await fetch(apiUrl + "/api/admin/proxies/check", { method: "POST", headers: { Authorization: "Bearer " + authToken } });
+        const j = await r.json();
+        if (!r.ok || !j.ok) { errEl.textContent = j.error || "Proxy scan failed."; show(errEl, true); btn.disabled = false; btn.textContent = "Scan"; return; }
+        if (j.async && j.job_id) {
+          msgEl.textContent = "Async proxy scan started (" + j.job_id + ")..."; show(msgEl, true);
+          const poll = setInterval(async () => {
+            try {
+              const sr = await fetch(apiUrl + "/api/admin/proxies/check/status/" + encodeURIComponent(j.job_id), { headers: { Authorization: "Bearer " + authToken } });
+              const sj = await sr.json();
+              if (!sj.ok) return;
+              if (sj.status === "completed") {
+                clearInterval(poll); const s = sj.summary || {};
+                msgEl.textContent = "Proxy Check Complete: " + (s.working || 0) + "/" + (s.total || 0) + " live (" + (s.dead || 0) + " removed).";
+                show(msgEl, true); btn.disabled = false; btn.textContent = "Scan"; loadAdminOverview();
+              } else if (sj.status === "failed") {
+                clearInterval(poll); errEl.textContent = sj.error || "Proxy scan failed."; show(errEl, true); btn.disabled = false; btn.textContent = "Scan";
+              }
+            } catch {}
+          }, 2200);
+        } else {
+          msgEl.textContent = "Proxy Check Complete: " + ((j.summary && j.summary.working) || 0) + " live.";
+          show(msgEl, true); btn.disabled = false; btn.textContent = "Scan"; loadAdminOverview();
+        }
+      } catch (err) { errEl.textContent = "Proxy scan failed: " + (err && err.message ? err.message : "Network"); show(errEl, true); btn.disabled = false; btn.textContent = "Scan"; }
+    };
+
+    document.getElementById("btnCancelPayout").onclick = () => { payoutOrderId = null; show(document.getElementById("payoutForm"), false); };
+    document.getElementById("payoutForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!authToken || authRole !== "admin" || !payoutOrderId || !validUrl(apiUrl)) return;
+      const msgEl = document.getElementById("adminMsg"); const errEl = document.getElementById("adminDashErr");
+      show(msgEl, false); show(errEl, false);
+      try {
+        const r = await fetch(apiUrl + "/api/admin/orders/payout", {
+          method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + authToken },
+          body: JSON.stringify({ order_id: payoutOrderId, to_address: document.getElementById("payoutAddrInput").value.trim() })
+        });
+        const j = await r.json();
+        if (j.ok) { msgEl.textContent = "Payout sent for " + payoutOrderId + " · TX: " + j.tx_hash; show(msgEl, true); show(document.getElementById("payoutForm"), false); loadAdminOverview(); }
+        else { errEl.textContent = j.error || "Payout failed."; show(errEl, true); }
+      } catch (err) { errEl.textContent = "Payout error: " + (err && err.message ? err.message : "Network"); show(errEl, true); }
+    };
+
+    document.getElementById("smtpProvider").onchange = (e) => {
+      const p = e.target.value;
+      document.getElementById("smtpSecretLbl").textContent = p ? (p.toUpperCase() + " API Key") : "Gmail App Password (16 chars)";
+    };
+    document.getElementById("smtpForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!authToken || authRole !== "admin" || !validUrl(apiUrl)) return;
+      const msgEl = document.getElementById("adminMsg"); const errEl = document.getElementById("adminDashErr");
+      show(msgEl, false); show(errEl, false);
+      const prov = document.getElementById("smtpProvider").value;
+      const sec = document.getElementById("smtpSecret").value.trim();
+      const payload = { host: document.getElementById("smtpHost").value.trim(), port: Number(document.getElementById("smtpPort").value) || 587, user: document.getElementById("smtpUser").value.trim(), api_provider: prov };
+      if (sec && !prov) payload.password = sec;
+      if (sec && prov) payload.api_key = sec;
+      try {
+        const r = await fetch(apiUrl + "/api/admin/smtp/save", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + authToken }, body: JSON.stringify(payload) });
+        const j = await r.json();
+        if (j.ok) { msgEl.textContent = j.message || "Email settings saved."; show(msgEl, true); document.getElementById("smtpSecret").value = ""; loadAdminOverview(); }
+        else { errEl.textContent = j.error || "Save failed."; show(errEl, true); }
+      } catch (err) { errEl.textContent = "Save failed: " + (err && err.message ? err.message : "Network"); show(errEl, true); }
+    };
+    document.getElementById("btnTestSmtp").onclick = async () => {
+      if (!authToken || authRole !== "admin" || !validUrl(apiUrl)) return;
+      const msgEl = document.getElementById("adminMsg"); const errEl = document.getElementById("adminDashErr");
+      const toEmail = (document.getElementById("smtpTestEmail").value || document.getElementById("smtpUser").value || "").trim();
+      if (!toEmail) { errEl.textContent = "Enter recipient email first."; show(errEl, true); return; }
+      try {
+        const r = await fetch(apiUrl + "/api/admin/smtp/test", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + authToken }, body: JSON.stringify({ to_email: toEmail }) });
+        const j = await r.json();
+        if (j.ok) { msgEl.textContent = "Test email sent to " + toEmail + "!"; show(msgEl, true); }
+        else { errEl.textContent = j.error || "Email test failed."; show(errEl, true); }
+      } catch (err) { errEl.textContent = "Test failed: " + (err && err.message ? err.message : "Network"); show(errEl, true); }
+    };
+
+    // Pure Black & White Silk Ribbon + Starlight Canvas
+    (function initAmbientCanvas() {
+      const c = document.getElementById("ambientCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let w = 0, h = 0, t = 0;
+      const particles = Array.from({ length: 78 }, () => ({
+        x: Math.random() * 1440, y: Math.random() * 900,
+        r: 0.7 + Math.random() * 1.9, vy: 0.14 + Math.random() * 0.34, vx: (Math.random() - 0.5) * 0.22,
+        ph: Math.random() * 6.28, a: 0.14 + Math.random() * 0.45
+      }));
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize(); window.addEventListener("resize", resize);
+      function draw() {
+        if (document.visibilityState === "hidden") { requestAnimationFrame(draw); return; }
+        t += 0.008;
+        ctx.clearRect(0, 0, w, h);
+
+        const g1x = w * 0.22 + Math.sin(t) * 75, g1y = h * 0.18 + Math.cos(t * 0.8) * 50;
+        const grad1 = ctx.createRadialGradient(g1x, g1y, 8, g1x, g1y, Math.max(w, h) * 0.52);
+        grad1.addColorStop(0, "rgba(255, 255, 255, 0.085)"); grad1.addColorStop(1, "rgba(2, 2, 3, 0)");
+        ctx.fillStyle = grad1; ctx.fillRect(0, 0, w, h);
+
+        const g2x = w * 0.78 + Math.cos(t * 0.7) * 70, g2y = h * 0.74 + Math.sin(t * 0.9) * 52;
+        const grad2 = ctx.createRadialGradient(g2x, g2y, 8, g2x, g2y, Math.max(w, h) * 0.46);
+        grad2.addColorStop(0, "rgba(212, 212, 216, 0.06)"); grad2.addColorStop(1, "rgba(2, 2, 3, 0)");
+        ctx.fillStyle = grad2; ctx.fillRect(0, 0, w, h);
+
+        // Dual flowing Monochrome Platinum silk ribbons
+        for (let r = 0; r < 2; r++) {
+          ctx.beginPath();
+          const yBase = h * (r === 0 ? 0.28 : 0.68);
+          for (let x = 0; x <= w; x += 48) {
+            const y = yBase + Math.sin(x * 0.0032 + t * 1.15 + r * 2.1) * 42;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = r === 0 ? "rgba(255, 255, 255, 0.068)" : "rgba(212, 212, 216, 0.042)";
+          ctx.lineWidth = r === 0 ? 2 : 1.5;
+          ctx.stroke();
+        }
+
+        for (const p of particles) {
+          p.y -= p.vy; p.x += p.vx;
+          if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+          if (p.x < -8) p.x = w + 8; else if (p.x > w + 8) p.x = -8;
+          const tw = 0.55 + 0.45 * Math.sin(t * 2.2 + p.ph);
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+          ctx.fillStyle = "rgba(255, 255, 255, " + (p.a * tw).toFixed(3) + ")";
+          ctx.fill();
+        }
+        if (!reduced) requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    document.getElementById("btnAdminApiModal").onclick = () => {
+      document.getElementById("apiUrlInput").value = apiUrl;
+      show(document.getElementById("apiModal"), true);
+    };
+    document.getElementById("btnExitAdminPortal").onclick = () => switchTab("home");
+
+    async function restoreFromHash() {
+      const sp = new URLSearchParams(window.location.search);
+      const qOrder = (sp.get("order") || "").trim().toUpperCase();
+      if (qOrder) { await loadInvoiceById(qOrder, true); return; }
+
+      const raw = (window.location.hash || "#home").replace(/^#/, "");
+      const low = raw.toLowerCase();
+
+      if (low === "admin") {
+        if (authToken && authRole === "admin") enterAdminMode();
+        else { switchTab("home", true); if (validUrl(apiUrl)) openLoginModal(); }
+        return;
+      }
+      if (low === "orders") {
+        if (authToken && authRole === "customer") { switchTab("orders", true); loadUserOrders(); }
+        else if (authToken && authRole === "admin") enterAdminMode();
+        else { switchTab("home", true); if (validUrl(apiUrl)) openLoginModal(); }
+        return;
+      }
+      if (low.startsWith("invoice/")) {
+        const oid = decodeURIComponent(raw.slice("invoice/".length)).trim().toUpperCase();
+        if (oid) { await loadInvoiceById(oid, true); return; }
+      }
+      if (low.startsWith("success/")) {
+        const jid = decodeURIComponent(raw.slice("success/".length)).trim();
+        switchTab("redeem", true);
+        if (jid) startRedeemPoller(jid);
+        return;
+      }
+      switchTab(["home", "autobuy", "redeem"].includes(low) ? low : "home", true);
+    }
+
+    window.addEventListener("hashchange", restoreFromHash);
+    updateAuthUI();
+    restoreFromHash();
+    loadServerInfo().then(verifyStoredAuthSession);
+  </script>
+</body>
+</html>
